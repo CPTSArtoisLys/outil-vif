@@ -153,6 +153,21 @@ main{padding-block:22px 40px}
 .box h3{font-size:18px}
 .chk{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;cursor:pointer;border-radius:8px}
 .chk:hover{background:var(--bg)}
+#signs .chk{border:1px solid transparent;padding:8px;transition:background .12s,border-color .12s}
+#signs .chk.is-selected{background:light-dark(#e4f3ee,#1c403c);border-color:light-dark(#558e81,#66b5a5);font-weight:650}
+#signs h3{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.sign-group-count{flex:none;font:700 12px/1.3 system-ui,sans-serif;color:var(--teal);background:var(--bg);border-radius:8px;padding:4px 7px}
+.sign-feedback{position:sticky;top:56px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;background:var(--card);padding:12px 14px;margin:12px 0 16px;box-shadow:0 3px 12px #13262c12}
+.sign-feedback strong{display:block;color:var(--teal);font-size:19px}
+.sign-feedback small{display:block;color:var(--mute);font-size:13px}
+.sign-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sign-actions .btn{font-size:14px;text-decoration:none}
+.sign-review{margin:18px 0;padding:16px;border:1px solid var(--line);background:var(--card);border-radius:12px}
+.sign-review summary{font-weight:750;color:var(--teal);cursor:pointer}
+.sign-review ul{padding-left:22px;margin:10px 0;color:var(--ink)}
+.sign-review p{margin:8px 0;color:var(--mute)}
+.sign-bottom{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+@media(max-width:600px){.sign-feedback{position:static}.sign-feedback .sign-actions{width:100%}.sign-actions .btn{flex:1 1 auto;text-align:center}}
 .chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--acc)}
 .lead{max-width:70ch;color:var(--mute);margin:0 0 16px}
 .view>h2{font-size:clamp(26px,3.4vw,38px)}
@@ -163,8 +178,20 @@ main{padding-block:22px 40px}
 </style>
 <section class="view" id="v-reperer">
  <h2>Repérer : poser la question à tous</h2>
- <p class="lead">Impossible de deviner les violences à partir des seuls signes : le dépistage systématique ouvre un espace de parole. Les signes ci-dessous (fiche recommandation HAS, juin 2019) doivent « mettre la puce à l'oreille » ; ils ne prouvent rien seuls. Cochez ce que vous observez, cela alimente la fiche de synthèse.</p>
+ <p class="lead">Impossible de deviner les violences à partir des seuls signes : le dépistage systématique ouvre un espace de parole. Les signes ci-dessous (fiche recommandation HAS, juin 2019) doivent « mettre la puce à l'oreille » ; ils ne prouvent rien seuls. Cochez les signes observés. Ils apparaissent immédiatement dans le récapitulatif et dans la fiche de synthèse complète, sans avoir à enregistrer.</p>
+ <div class="sign-feedback">
+  <div><strong id="sign-status" role="status" aria-live="polite" aria-atomic="true">Aucun signe coché</strong><small>Repris dans la fiche complète · uniquement dans cette session.</small></div>
+  <div class="sign-actions"><a class="btn ghost" href="#fiche">Voir la fiche de synthèse</a><button type="button" class="btn" data-after-signs>Continuer : poser la question</button></div>
+ </div>
  <div class="grid" id="signs"></div>
+ <div class="sign-review">
+  <details open><summary id="sign-review-title">Récapitulatif des signes cochés</summary><p id="sign-empty">Aucun signe retenu pour le moment.</p><ul id="sign-list" hidden></ul></details>
+  <button type="button" class="btn ghost" id="clear-signs" disabled>Décocher tous les signes</button>
+ </div>
+ <div class="sign-bottom">
+  <p class="lead">Le nombre de signes cochés n’est ni un score de danger ni une preuve de violences.</p>
+  <div class="sign-actions"><a class="btn ghost" href="#parcours">Revenir au parcours</a><a class="btn ghost" href="#fiche">Voir la fiche de synthèse</a><button type="button" class="btn" data-after-signs>Continuer : poser la question</button></div>
+ </div>
 </section>
 
 <section class="view" id="v-danger">
@@ -410,7 +437,7 @@ function stepsFor(){
  const qs=kid?QA.enfant:aut?QA.auteur:QA.adulte.concat(QA.couple);
  const ph=kid?PHR.enfant:PHR.adulte;
  return [
- {t:'Repérer',who:'Tout professionnel de santé',h:`<h2>Repérer</h2><p>Les violences sont très fréquentes, précoces, graves et taboues. ${kid?'Chez l\'enfant, les violences conjugales font de lui une co-victime, même sans coup reçu.':'79 % des professionnels de santé ne font pas le lien entre violences et problèmes de santé.'}</p><ul><li>Pensez-y devant des plaintes répétées, vagues ou inexpliquées, un nomadisme médical, une maladie chronique qui se déséquilibre.</li><li>Situations à risque : grossesse, séparation, handicap, isolement.</li><li>Notez ce que vous observez et reposez la question plus tard si besoin.</li></ul><p><a href="#reperer">Ouvrir la liste des signes d'alerte</a> (${S.signs.length} coché${S.signs.length>1?'s':''})</p>`},
+ {t:'Repérer',who:'Tout professionnel de santé',h:`<h2>Repérer</h2><p>Les violences sont très fréquentes, précoces, graves et taboues. ${kid?'Chez l\'enfant, les violences conjugales font de lui une co-victime, même sans coup reçu.':'79 % des professionnels de santé ne font pas le lien entre violences et problèmes de santé.'}</p><ul><li>Pensez-y devant des plaintes répétées, vagues ou inexpliquées, un nomadisme médical, une maladie chronique qui se déséquilibre.</li><li>Situations à risque : grossesse, séparation, handicap, isolement.</li><li>Notez ce que vous observez et reposez la question plus tard si besoin.</li></ul><div class="sign-actions"><a class="btn" href="#reperer">Ouvrir la grille des signes d’alerte</a><span style="font-weight:700;color:var(--teal)">${S.signs.length} signe${S.signs.length===1?'':'s'} coché${S.signs.length===1?'':'s'}</span></div>`},
  {t:'Poser la question',who:aut?'Médecin, infirmier·e, psychologue':'Tout professionnel, en entretien seul à seul',h:`<h2>Poser la question</h2><p>${kid?'Parlez à l\'enfant seul, avec des mots adaptés à son âge, sans suggérer de réponse.':aut?'Une question ouverte, sans jugement, permet souvent à la personne de reconnaître des comportements violents.':'Dépister de façon systématique, toujours hors de la présence du partenaire ou d\'un proche. Utiliser un·e interprète professionnel·le, jamais l\'entourage.'}</p>${qs.map(q=>`<p class="say">${esc(q)}</p>`).join('')}${!kid&&!aut?'<p><b>Signaux indirects :</b> âge et contexte du premier rapport, troubles sexuels, conduites dissociantes, mutilations sexuelles.</p>':''}`},
  {t:aut?'Accueillir la parole':'Accueillir le « oui »',who:'Celui ou celle qui reçoit la parole',h:aut?`<h2>Accueillir la parole</h2><ul><li>Nommer les faits comme des violences, interdites par la loi.</li><li>Ne pas minimiser ni excuser ; ne pas proposer de thérapie de couple ou de médiation en contexte de violences.</li><li>Repérer le danger pour la victime et les enfants : <a href="#danger">évaluer le danger</a>.</li><li>Orienter vers le 08 019 019 11 et un suivi spécialisé (addictologie, soins psychiques).</li></ul><div class="warn">Si des enfants sont exposés, la protection de l'enfance s'applique : voir le parcours « Enfant ».</div>`:`<h2>Accueillir le « oui »</h2><p>Laisser la personne aux commandes : elle peut ne pas vouloir en parler, vouloir des informations seulement, ou raconter son histoire. Écoute active, pas d'interruption ni de jugement, reformuler, prendre des notes.</p><h3>Les 5 phrases essentielles${kid?' (enfant)':''}</h3>${ph.map(x=>`<p class="say">${esc(x)}</p>`).join('')}<p>Puis préciser : type de violences, passées ou actuelles, uniques ou répétées, personnes ressources au courant, procédures engagées.</p>`},
  {t:'Évaluer le danger',who:'Professionnel de santé, en lien avec le réseau',h:(()=>{const L=level();return`<h2>Évaluer le danger</h2><div class="meter ${L[0]}"><div class="dot">${S.risks.length}</div><div><b>${esc(L[1])}</b><br>${esc(L[2])}</div></div><p>Fréquence et gravité, menaces de mort, strangulation, arme, antécédents de l'agresseur·e, grossesse, séparation, conduites auto-agressives, danger pour les enfants ou l'entourage.</p><p><a href="#danger">Remplir la grille d'aide à l'évaluation</a></p>`})()},
@@ -429,7 +456,8 @@ function render(){
  $('steps').innerHTML=st.map((s,i)=>`<li><button data-step="${i}" class="${i===S.step?'on':i<S.step?'done':''}"><i>${i+1}</i><span>${s.t}</span></button></li>`).join('');
  const s=st[S.step];
  $('panel').innerHTML=`<span class="who">${esc(s.who)}</span>${s.h}<div class="nav2">${S.step?`<button class="btn ghost" data-go="-1">Étape précédente</button>`:'<span></span>'}${S.step<st.length-1?`<button class="btn" data-go="1">Étape suivante : ${esc(st[S.step+1].t)}</button>`:`<a class="btn" style="text-decoration:none" href="#fiche">Préparer la fiche</a>`}</div>`;
- $('signs').innerHTML=SIGNS.map(([h,l],i)=>`<div class="box"><h3>${h}</h3>${l.map((x,j)=>{const k='s'+i+'_'+j;return`<label class="chk"><input type="checkbox" id="${k}" data-sign="${k}" ${S.signs.includes(k)?'checked':''}><span>${esc(x)}</span></label>`}).join('')}</div>`).join('');
+ $('signs').innerHTML=SIGNS.map(([h,l],i)=>`<div class="box"><h3>${esc(h)}<span class="sign-group-count" id="sign-group-${i}"></span></h3>${l.map((x,j)=>{const k='s'+i+'_'+j;return`<label class="chk"><input type="checkbox" id="${k}" data-sign="${k}" ${S.signs.includes(k)?'checked':''}><span>${esc(x)}</span></label>`}).join('')}</div>`).join('');
+ refreshSignFeedback();
  $('risks').innerHTML=RISKS.map(([c,h,l])=>`<div class="box"><h3>${h}</h3>${l.map((x,j)=>{const k=c+j;return`<label class="chk"><input type="checkbox" id="r${k}" data-risk="${k}" ${S.risks.includes(k)?'checked':''}><span>${esc(x)}</span></label>`}).join('')}</div>`).join('');
  const L=level();$('meter').className='meter '+L[0];$('meter').innerHTML=`<div class="dot">${S.risks.length}</div><div><b>${esc(L[1])}</b><br>${esc(L[2])}</div>`;
  $('q').value=S.q;$('fpub').value=S.fpub;$('fdep').value=S.fdep;
@@ -441,6 +469,23 @@ function render(){
  $('law').innerHTML=LAW.map(([h,t])=>`<div class="box"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('');
  if($('note').value!==S.note)$('note').value=S.note;
  refreshExport();
+}
+
+function refreshSignFeedback(){
+ const chosen=new Set(S.signs);
+ const selected=SIGNS.flatMap(([h,l],i)=>l.map((x,j)=>({k:'s'+i+'_'+j,text:x,group:i}))).filter(x=>chosen.has(x.k));
+ const n=selected.length;
+ $('sign-status').textContent=n===0?'Aucun signe coché':n===1?'1 signe d’alerte coché':n+' signes d’alerte cochés';
+ $('sign-review-title').textContent='Récapitulatif des signes cochés ('+n+')';
+ $('sign-empty').hidden=n>0;
+ $('sign-list').hidden=n===0;
+ $('sign-list').innerHTML=selected.map(x=>'<li>'+esc(x.text)+'</li>').join('');
+ $('clear-signs').disabled=n===0;
+ SIGNS.forEach(([h,l],i)=>{$('sign-group-'+i).textContent=selected.filter(x=>x.group===i).length+' / '+l.length;});
+ $('signs').querySelectorAll('input[data-sign]').forEach(input=>{
+  input.checked=chosen.has(input.dataset.sign);
+  input.closest('label').classList.toggle('is-selected',input.checked);
+ });
 }
 
 function dateLabel(){
@@ -478,6 +523,13 @@ function refreshExport(){
 function route(){const h=location.hash.slice(1);if(VIEWS.some(([k])=>k===h))S.view=h;else if(!h)S.view=S.view||'parcours';render()}
 
 document.addEventListener('click',e=>{
+ if(e.target.closest('[data-after-signs]')){
+  S.step=1;S.view='parcours';location.hash='parcours';render();$('panel').scrollIntoView({block:'start'});return;
+ }
+ if(e.target.closest('#clear-signs')){
+  if(S.signs.length&&confirm('Décocher tous les signes d’alerte ? Les autres saisies seront conservées.')){S.signs=[];refreshSignFeedback();refreshExport();}
+  return;
+ }
  const b=e.target.closest('[data-pub],[data-step],[data-go]');if(!b)return;
  if(b.dataset.pub){S.pub=b.dataset.pub;S.step=0}
  if(b.dataset.step)S.step=+b.dataset.step;
@@ -486,7 +538,10 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  const t=e.target;
- if(t.dataset.sign){S.signs=t.checked?[...S.signs,t.dataset.sign]:S.signs.filter(k=>k!==t.dataset.sign)}
+ if(t.dataset.sign){
+  S.signs=t.checked?[...new Set([...S.signs,t.dataset.sign])]:S.signs.filter(k=>k!==t.dataset.sign);
+  refreshSignFeedback();refreshExport();return;
+ }
  else if(t.dataset.risk){S.risks=t.checked?[...S.risks,t.dataset.risk]:S.risks.filter(k=>k!==t.dataset.risk)}
  else if(t.id==='dep'){if(!['62','59'].includes(t.value))return;S.dep=t.value;pendingCityDep=false;}
  else if(t.id==='fpub')S.fpub=t.value;
