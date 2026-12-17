@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Prise en soins – Violences conjugales et intrafamiliales</title>
 <meta name="claude:search" content="Outil interactif pour les professionnels de santé : repérer, évaluer le danger, accueillir et orienter les victimes de violences conjugales et intrafamiliales (femmes, hommes, enfants) et les auteurs. Parcours coordonné étape par étape, grille d'aide à l'évaluation du danger, annuaire filtrable des ressources locales et fiche de synthèse à copier. Aide-mémoire type guide de poche ou boîte à outils VIF.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f6f5,#0d1d22);--card:light-dark(#fff,#15292f);--ink:light-dark(#13262c,#e6efee);--mute:light-dark(#4d6268,#9fb4b6);--teal:light-dark(#0f4c5c,#5fb3c4);--deep:#0f4c5c;--sand:light-dark(#e6ddcf,#233a40);--acc:light-dark(#d8461e,#ff7a52);--line:light-dark(#d5dcdc,#2a4249);--red:light-dark(#b3261e,#ff6b61);--ora:light-dark(#b85c00,#ffad4d);--yel:light-dark(#7a6400,#e6cb4f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
 a{color:var(--teal)}button,input,select{font:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
 .scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
@@ -29,7 +29,7 @@ a{color:var(--teal)}button,input,select{font:inherit}
 .top p{margin:0;color:#cfe5e8;max-width:62ch}
 .sos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .sos div{background:#ffffff14;border:1px solid #ffffff30;border-radius:10px;padding:8px 10px}
-.sos b{display:block;font:800 24px Sora,sans-serif;color:#fff}
+.sos b{display:block;font:800 24px system-ui,sans-serif;color:#fff}
 .sos span{font-size:13px;color:#cfe5e8}
 .sos .hot{background:#d8461e;border-color:#d8461e}.sos .hot span{color:#fff}
 nav{position:sticky;top:0;z-index:5;background:var(--deep);border-top:1px solid #ffffff25}
@@ -55,13 +55,28 @@ nav a.on{color:#fff;border-color:var(--acc)}
  </div>
 </header>
 <nav aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+<div class="wrap" style="padding-top:14px">
+ <aside aria-label="Confidentialité des données" style="border:2px solid #34776d;border-left:7px solid #34776d;background:light-dark(#edf8f4,#183c38);border-radius:14px;padding:17px 19px;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+  <div style="flex:3 1 300px">
+   <h2 style="font-size:21px;color:var(--ink);margin:0 0 9px">🔒 Vos données restent sur votre appareil</h2>
+   <p style="font-weight:700;color:var(--teal);margin:0 0 8px">Aucune donnée renseignée dans le formulaire n'est transmise à la CPTS ou à un tiers.</p>
+   <ul style="padding-left:20px;margin:0 0 9px;font-size:15px;line-height:1.55">
+    <li>Les saisies sont traitées uniquement dans votre navigateur, sans stockage persistant ni envoi automatique.</li>
+    <li>Les fiches PDF ou texte sont générées et téléchargées directement sur votre appareil.</li>
+   </ul>
+   <p style="font-size:14px;color:var(--mute);margin:0"><b>Attention :</b> les saisies disparaissent à la fermeture ou au rechargement de la page. Téléchargez votre fiche avant de quitter. Une fois téléchargée, protégez-la dans votre logiciel métier sécurisé.</p>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#fiche" style="text-decoration:none">Fiche et téléchargement</a><button type="button" class="btn ghost" id="reset-session">Effacer la session</button></div>
+ </aside>
+ <aside id="legacy-notice" hidden style="margin-top:10px;padding:12px;border:1px solid var(--line);background:var(--card);border-radius:10px"><b>Ancienne fiche détectée sur cet appareil.</b> Une version précédente conservait les saisies dans le navigateur. Elle a été retirée du stockage persistant ; vous pouvez la récupérer en mémoire pour l'exporter avant de fermer cette page.<div class="row" style="margin:8px 0 0"><button class="btn" type="button" id="legacy-restore">Récupérer la fiche</button><button class="btn ghost" type="button" id="legacy-discard">Ignorer et effacer</button></div></aside>
+</div>
 
 <style>
 main{padding-block:22px 40px}
 .view{display:none}.view.on{display:block}
 .pubs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .pub{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;text-align:left;cursor:pointer;color:var(--ink);min-height:44px}
-.pub b{display:block;font-family:Sora,sans-serif;font-size:17px}
+.pub b{display:block;font-family:system-ui,sans-serif;font-size:17px}
 .pub small{color:var(--mute)}
 .pub.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .dep{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 18px;color:var(--mute)}
@@ -69,7 +84,7 @@ main{padding-block:22px 40px}
 .flow{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}
 .steps{list-style:none;margin:0;padding:0;position:sticky;top:64px;display:grid;gap:4px}
 .steps button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;border-radius:10px;padding:9px 10px;color:var(--ink);cursor:pointer;min-height:44px}
-.steps i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 14px Sora,sans-serif;font-style:normal;background:var(--sand);color:var(--ink)}
+.steps i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 14px system-ui,sans-serif;font-style:normal;background:var(--sand);color:var(--ink)}
 .steps button.on{background:var(--card);box-shadow:0 0 0 1px var(--line)}
 .steps button.on i{background:var(--acc);color:#fff}
 .steps button.done i{background:var(--teal);color:var(--bg)}
@@ -93,7 +108,7 @@ main{padding-block:22px 40px}
  <div class="dep" style="align-items:flex-start">
   <div style="flex:1 1 270px;display:grid;gap:6px;min-width:0">
    <label for="city"><b>Lieu de vie de la personne : commune</b></label>
-   <input id="city" type="text" list="cities" maxlength="70" autocomplete="off" placeholder="Ex. Laventie, Merville…" aria-describedby="city-hint" style="width:100%;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)">
+   <input id="city" type="text" list="cities" maxlength="70" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="Ex. Laventie, Merville…" aria-describedby="city-hint" style="width:100%;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)">
    <datalist id="cities">
    <option value="Calonne-sur-la-Lys" label="Pas-de-Calais (62)"></option>
    <option value="Estaires" label="Nord (59)"></option>
@@ -142,9 +157,9 @@ main{padding-block:22px 40px}
 .lead{max-width:70ch;color:var(--mute);margin:0 0 16px}
 .view>h2{font-size:clamp(26px,3.4vw,38px)}
 .meter{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;border-radius:14px;padding:16px;margin:0 0 16px;color:#fff;background:var(--deep)}
-.meter b{font:800 22px Sora,sans-serif}
+.meter b{font:800 22px system-ui,sans-serif}
 .meter.r{background:#b3261e}.meter.o{background:#a65300}.meter.y{background:#6d5a00}
-.dot{width:46px;height:46px;border-radius:50%;background:#ffffff30;display:grid;place-items:center;font:800 18px Sora,sans-serif}
+.dot{width:46px;height:46px;border-radius:50%;background:#ffffff30;display:grid;place-items:center;font:800 18px system-ui,sans-serif}
 </style>
 <section class="view" id="v-reperer">
  <h2>Repérer : poser la question à tous</h2>
@@ -168,7 +183,7 @@ main{padding-block:22px 40px}
 .res .tags{display:flex;flex-wrap:wrap;gap:5px}
 .tag{font-size:13px;background:var(--sand);border-radius:99px;padding:2px 9px}
 .tag.u{background:var(--acc);color:#fff}
-.tel{font:700 19px Sora,sans-serif;color:var(--teal);text-decoration:none}
+.tel{font:700 19px system-ui,sans-serif;color:var(--teal);text-decoration:none}
 .res p{margin:0;color:var(--mute);font-size:15px}
 .cat{font-size:13px;font-weight:700;color:var(--acc);text-transform:none}
 </style>
@@ -176,7 +191,7 @@ main{padding-block:22px 40px}
  <h2>Ressources du territoire</h2>
  <p class="lead">Annuaire en construction des acteurs nationaux, régionaux, locaux et associatifs : ressources de la formation, La Vie Active, liste du réseau VIF diffusée par la CCFL, dispositifs régionaux et associations de proximité. Coordonnées relevées en décembre 2026, à valider avec le réseau. Une structure manque ? Signalez-la à la CPTS : contact@cptsartoislys.fr.</p>
  <div class="filters">
-  <input id="q" type="search" placeholder="Rechercher : hébergement, juridique, Béthune…" aria-label="Rechercher une ressource">
+  <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Rechercher : hébergement, juridique, Béthune…" aria-label="Rechercher une ressource">
   <select id="fpub" aria-label="Public"><option value="">Tous les publics</option><option value="femme">Femme victime</option><option value="homme">Homme victime</option><option value="enfant">Enfant</option><option value="auteur">Auteur·e</option><option value="pro">Professionnel·le</option></select>
   <select id="fdep" aria-label="Département"><option value="">Nord et Pas-de-Calais</option><option value="62">Pas-de-Calais</option><option value="59">Nord</option></select>
  </div>
@@ -192,16 +207,44 @@ main{padding-block:22px 40px}
 <style>
 #synth{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font:15px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
-#note{width:100%;min-height:110px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px;font-size:16px}
+#note,#liaison-note{width:100%;min-height:110px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px;font-size:16px}
 .ok{color:var(--teal);font-weight:700}
+.export-choice{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin:18px 0}
+.export-choice select,.export-choice input[type=text]{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--card);width:100%}
+.export-choice label{display:block;margin:10px 0 6px}
+.export-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px}
+.export-checks label{display:flex;gap:8px;align-items:start;margin:0;font-size:15px}
+.export-checks input{width:19px;height:19px;flex:none;accent-color:var(--teal)}
+[hidden]{display:none!important}
 </style>
 <section class="view" id="v-fiche">
  <h2>Fiche de synthèse et de liaison</h2>
- <p class="lead">Générée à partir de vos choix dans les autres onglets. Elle ne contient aucun nom : ajoutez l'identité uniquement dans le dossier patient ou dans un écrit sécurisé, avec l'accord de la personne (sauf obligation de signalement pour un mineur).</p>
- <label for="note"><b>Éléments à transmettre (sans nom)</b></label>
- <textarea id="note" placeholder="Ex. : patiente vue en consultation, révèle des violences psychologiques et physiques depuis 2 ans, souhaite une information juridique, accord pour un contact avec l'accueil de jour."></textarea>
- <div class="row" style="margin-top:12px"><button class="btn" id="copy">Copier la fiche</button><button class="btn ghost" id="reset">Tout effacer</button><span id="copied" class="ok" role="status"></span></div>
- <div id="synth"></div>
+ <p class="lead">Préparez votre écrit, contrôlez son aperçu puis téléchargez-le directement sur votre appareil. Aucun envoi à la CPTS ou à un autre destinataire n'est effectué par cet outil.</p>
+ <label for="note"><b>Observations pour le dossier métier (sans nom ni adresse précise)</b></label>
+ <textarea id="note" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="Éléments utiles à la prise en soins, observations factuelles et suites envisagées…" maxlength="16000"></textarea>
+ <div class="export-choice">
+  <label for="export-mode"><b>Document à préparer</b></label>
+  <select id="export-mode"><option value="complete">Fiche complète – dossier métier</option><option value="liaison">Fiche de liaison ciblée – transmission à un partenaire</option></select>
+  <p id="export-mode-hint" style="font-size:14px;color:var(--mute);margin:8px 0">La fiche complète reprend vos observations, les repères cochés et les orientations proposées.</p>
+  <div id="liaison-options" hidden>
+   <label for="liaison-destinataire"><b>Type de destinataire / fonction (facultatif, sans nom)</b></label>
+   <input id="liaison-destinataire" type="text" autocomplete="off" spellcheck="false" maxlength="160" placeholder="Ex. : professionnel médico-social, service scolaire…">
+   <label for="liaison-note"><b>Éléments strictement nécessaires à transmettre</b></label>
+   <textarea id="liaison-note" autocomplete="off" spellcheck="false" autocorrect="off" maxlength="16000" placeholder="Précisez uniquement les informations utiles au destinataire, l'objet de la liaison et les suites attendues."></textarea>
+   <p style="font-weight:700;margin:12px 0 8px">Ajouter à la fiche de liaison (facultatif)</p>
+   <div class="export-checks">
+    <label><input id="liaison-context" type="checkbox"> Public, commune et département</label>
+    <label><input id="liaison-signs" type="checkbox"> Signes d’alerte cochés</label>
+    <label><input id="liaison-risks" type="checkbox"> Éléments de danger cochés et niveau estimé</label>
+    <label><input id="liaison-orient" type="checkbox"> Orientations proposées</label>
+   </div>
+   <p style="font-size:14px;color:var(--mute)">Les observations du dossier métier ne sont jamais reprises automatiquement dans cette fiche ciblée.</p>
+  </div>
+ </div>
+ <div style="border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;background:var(--card);padding:12px;margin:12px 0;font-size:14px"><b>À retenir avant tout partage</b> : vérifiez la pertinence et l'exactitude du document. Ne transmettez que les informations nécessaires aux destinataires habilités, selon le cadre du secret professionnel et les règles applicables à la situation, notamment en matière de protection et de signalement. Utilisez un canal sécurisé adapté (par exemple <a href="https://esante.gouv.fr/produits-services/echange-donnees-sante/mssante" target="_blank" rel="noopener noreferrer">MSSanté</a> lorsque les destinataires y sont habilités). N'adressez pas le document à la CPTS par messagerie ordinaire. Le PDF et le texte téléchargés ne sont pas chiffrés : conservez-les dans le dossier métier sécurisé et supprimez les copies temporaires après intégration.</div>
+ <h3>Aperçu du document à exporter</h3>
+ <div class="row" style="margin-top:12px"><button class="btn" id="download-pdf" type="button">Télécharger le PDF</button><button class="btn ghost" id="download-txt" type="button">Télécharger le texte (.txt)</button><button class="btn ghost" id="copy" type="button">Copier</button><button class="btn ghost" id="reset" type="button">Tout effacer</button><span id="copied" class="ok" role="status"></span></div>
+ <div id="synth" tabindex="0" aria-label="Aperçu de la fiche"></div>
 </section>
 </main>
 
@@ -213,7 +256,7 @@ footer b{color:#fff}footer a{color:#fff}
 </style>
 <footer>
  <div class="wrap">
-  <div><b>CPTS Artois Lys</b><br>Coordination du parcours : 06 80 42 91 43<br>contact@cptsartoislys.fr</div>
+  <div><b>CPTS Artois Lys</b><br>Coordination générale du parcours : 06 80 42 91 43<br>contact@cptsartoislys.fr<br><small>Ne transmettez aucune donnée de patient à cette adresse.</small></div>
   <div><b>Sources</b><br>Formation LSpaire du 27/11/2025 (C. Vinson, G. Riet Moskowski), fiche HAS juin 2019, plateforme violencesantefemme.fr, CCFL « Où trouver aide et écoute près de chez vous ».</div>
   <div><b>Avertissement</b><br>Outil d'aide à la décision pour professionnels. Il ne remplace ni le jugement clinique, ni l'avis du procureur, de la CRIP ou des structures spécialisées.</div>
  </div>
@@ -316,8 +359,15 @@ const PHR={
 
 const S0={view:'parcours',pub:'femme',dep:'62',step:0,signs:[],risks:[],q:'',fpub:'',fdep:'',note:''};
 let S=Object.assign({},S0);
-try{const v=JSON.parse(localStorage.getItem('vif-cpts')||'null');if(v)S=Object.assign({},S0,v)}catch(e){}
-const save=()=>{try{localStorage.setItem('vif-cpts',JSON.stringify(S))}catch(e){}};
+// Les saisies de la nouvelle version ne sont jamais enregistrées dans le stockage web.
+// Récupération facultative, une seule fois, d'une ancienne fiche locale.
+let legacyDraft=null;
+try{
+ const raw=localStorage.getItem('vif-cpts');
+ if(raw){const v=JSON.parse(raw);if(v&&typeof v==='object'&&(v.note||v.signs?.length||v.risks?.length))legacyDraft=v;}
+}catch(e){}
+try{localStorage.removeItem('vif-cpts')}catch(e){}
+let exportMode='complete',liaisonNote='',liaisonDest='',liaisonParts={context:false,signs:false,risks:false,orient:false};
 // La commune est conservée uniquement en mémoire pendant la consultation.
 let city='',pendingCityDep=false;
 const municipalities={'62':["Calonne-sur-la-Lys","La Couture","Festubert","Fleurbaix","Hinges","Laventie","Lestrem","Locon","Lorgies","Mont-Bernanchon","Neuve-Chapelle","Richebourg","Sailly-sur-la-Lys","Vieille-Chapelle"],'59':["Estaires","Haverskerque","La Gorgue","Merville"]};
@@ -333,7 +383,7 @@ function updateLocation(){
  $('city-status').style.color=pendingCityDep?'var(--acc)':'var(--mute)';
 }
 
-const card=r=>`<div class="box res"><span class="cat">${esc(r.c)}</span><h3>${esc(r.n)}</h3>${(r.t||[]).map(telLink).join(' ')}${r.m?`<p>${esc(r.m)}</p>`:''}${r.w?`<p><a href="${esc(r.w)}">${esc(r.w.replace(/^https?:\/\//,''))}</a></p>`:''}<p>${esc(r.i)}</p></div>`;
+const card=r=>`<div class="box res"><span class="cat">${esc(r.c)}</span><h3>${esc(r.n)}</h3>${(r.t||[]).map(telLink).join(' ')}${r.m?`<p>${esc(r.m)}</p>`:''}${r.w?`<p><a href="${esc(r.w)}" target="_blank" rel="noopener noreferrer">${esc(r.w.replace(/^https?:\/\//,''))}</a></p>`:''}<p>${esc(r.i)}</p></div>`;
 const pick=ids=>ids.map(id=>R.find(r=>r.id===id)).filter(Boolean);
 const forDep=(a,b)=>S.dep==='62'?a:b;
 
@@ -389,27 +439,50 @@ function render(){
  list.sort((a,b)=>ORD.indexOf(a.c)-ORD.indexOf(b.c));
  $('dir').innerHTML=list.length?list.map(card).join(''):'<p>Aucune ressource ne correspond.</p>';
  $('law').innerHTML=LAW.map(([h,t])=>`<div class="box"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('');
- $('note').value=S.note;
- $('synth').textContent=synth();
+ if($('note').value!==S.note)$('note').value=S.note;
+ refreshExport();
 }
 
-function synth(){
+function dateLabel(){
+ const d=new Date();return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+}
+function caseParts(){
  const all=SIGNS.flatMap(([h,l],i)=>l.map((x,j)=>['s'+i+'_'+j,x]));
  const sg=all.filter(([k])=>S.signs.includes(k)).map(([,x])=>'- '+x);
  const rk=RISKS.flatMap(([c,h,l])=>l.map((x,j)=>[c+j,h+' : '+x])).filter(([k])=>S.risks.includes(k)).map(([,x])=>'- '+x);
- const L=level();
- const d=new Date(),date=`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
- return ['FICHE DE SYNTHÈSE – PARCOURS VIOLENCES (sans données nominatives)','Date : '+date,'Public : '+PUBS[S.pub].t+' – '+depName(),...(city.trim()?['Commune : '+city.trim()]:[]),'','Signes d\'alerte observés :',sg.length?sg.join('\n'):'- aucun coché','','Éléments de danger :',rk.length?rk.join('\n'):'- aucun coché','Niveau estimé : '+L[1]+' – '+L[2],'','Éléments transmis :',S.note||'- à compléter','','Orientations proposées :',orient().map(r=>'- '+r.n+((r.t||[]).length?' : '+r.t.join(' / '):'')).join('\n'),'','Professionnel·le référent·e du suivi : ………………','Prochain rendez-vous : ………………','Accord de la personne pour le partage d\'informations : oui / non'].join('\n');
+ return {
+ context:['Public : '+PUBS[S.pub].t+' – '+depName(),...(city.trim()?['Commune : '+city.trim()]:[])],
+ signs:['Signes d’alerte cochés :',sg.length?sg.join('\n'):'- aucun coché'],
+ risks:['Éléments de danger cochés :',rk.length?rk.join('\n'):'- aucun coché','Niveau estimé : '+level()[1]+' – '+level()[2]],
+ orient:['Orientations proposées (à confirmer par le professionnel) :',orient().map(r=>'- '+r.n+((r.t||[]).length?' : '+r.t.join(' / '):'')).join('\n')]
+ };
+}
+function synth(){
+ const p=caseParts();
+ if(exportMode==='liaison'){
+  return ['FICHE DE LIAISON CIBLÉE – PRISE EN SOINS','CONFIDENTIEL – à destination du professionnel habilité concerné','Date : '+dateLabel(),...(liaisonDest.trim()?['Fonction / type de destinataire : '+liaisonDest.trim()]:[]),'','Objet de la liaison et éléments strictement nécessaires :',liaisonNote.trim()||'À compléter.',...Object.keys(liaisonParts).flatMap(k=>liaisonParts[k]?['',...p[k]]:[]),'','Document à relire et valider avant transmission.','Le partage doit respecter le secret professionnel et les règles applicables à la situation.'].join('\n');
+ }
+ return ['FICHE DE SYNTHÈSE – PRISE EN SOINS','CONFIDENTIEL – dossier professionnel','Date : '+dateLabel(),...p.context,'',...p.signs,'',...p.risks,'','Observations pour le dossier métier :',S.note||'- à compléter','',...p.orient,'','Professionnel·le référent·e du suivi : ………………','Prochain rendez-vous : ………………','Accord de la personne pour le partage d’informations, lorsque requis : à renseigner dans le dossier','', 'Support d’aide à la décision – version de travail. À relire, vérifier et compléter par le professionnel.'].join('\n');
+}
+function refreshExport(){
+ const focused=document.activeElement;
+ if($('export-mode').value!==exportMode)$('export-mode').value=exportMode;
+ $('liaison-options').hidden=exportMode!=='liaison';
+ $('export-mode-hint').textContent=exportMode==='liaison'?'Préparez un écrit ciblé : aucune observation du dossier complet n’est reprise par défaut.':'La fiche complète reprend vos observations, les repères cochés et les orientations proposées.';
+ if($('liaison-note').value!==liaisonNote)$('liaison-note').value=liaisonNote;
+ if($('liaison-destinataire').value!==liaisonDest)$('liaison-destinataire').value=liaisonDest;
+ Object.keys(liaisonParts).forEach(k=>{$('liaison-'+k).checked=liaisonParts[k]});
+ $('synth').textContent=synth();
 }
 
-function route(){const h=location.hash.slice(1);if(VIEWS.some(([k])=>k===h))S.view=h;else if(!h)S.view=S.view||'parcours';render();save()}
+function route(){const h=location.hash.slice(1);if(VIEWS.some(([k])=>k===h))S.view=h;else if(!h)S.view=S.view||'parcours';render()}
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-pub],[data-step],[data-go]');if(!b)return;
  if(b.dataset.pub){S.pub=b.dataset.pub;S.step=0}
  if(b.dataset.step)S.step=+b.dataset.step;
  if(b.dataset.go){S.step+=+b.dataset.go;$('panel').scrollIntoView({block:'start'})}
- render();save();
+ render();
 });
 document.addEventListener('change',e=>{
  const t=e.target;
@@ -419,17 +492,139 @@ document.addEventListener('change',e=>{
  else if(t.id==='fpub')S.fpub=t.value;
  else if(t.id==='fdep')S.fdep=t.value;
  else return;
- render();save();
+ render();
 });
-$('city').addEventListener('input',e=>{city=e.target.value;const match=findCity(city);if(match){S.dep=match.dep;pendingCityDep=false;}else{pendingCityDep=!!city.trim();}render();save()});
-$('q').addEventListener('input',e=>{S.q=e.target.value;const p=e.target.selectionStart;render();$('q').focus();$('q').setSelectionRange(p,p);save()});
-$('note').addEventListener('input',e=>{S.note=e.target.value;$('synth').textContent=synth();save()});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(synth());$('copied').textContent='Fiche copiée'}catch(err){$('copied').textContent='Copie refusée : sélectionnez le texte ci-dessous'}});
-$('reset').addEventListener('click',()=>{city='';pendingCityDep=false;S=Object.assign({},S0,{view:'fiche'});render();save();$('copied').textContent='Fiche effacée'});
+$('city').addEventListener('input',e=>{city=e.target.value;const match=findCity(city);if(match){S.dep=match.dep;pendingCityDep=false;}else{pendingCityDep=!!city.trim();}render()});
+$('q').addEventListener('input',e=>{S.q=e.target.value;const p=e.target.selectionStart;render();$('q').focus();$('q').setSelectionRange(p,p)});
+$('note').addEventListener('input',e=>{S.note=e.target.value;refreshExport()});
+$('export-mode').addEventListener('change',e=>{exportMode=e.target.value==='liaison'?'liaison':'complete';$('copied').textContent='';refreshExport()});
+$('liaison-note').addEventListener('input',e=>{liaisonNote=e.target.value;refreshExport()});
+$('liaison-destinataire').addEventListener('input',e=>{liaisonDest=e.target.value;refreshExport()});
+Object.keys(liaisonParts).forEach(k=>{$('liaison-'+k).addEventListener('change',e=>{liaisonParts[k]=e.target.checked;refreshExport()})});
+function exportFilename(ext){
+ const d=new Date();return 'fiche-'+(exportMode==='liaison'?'liaison':'prise-en-soins')+'-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.'+ext;
+}
+function downloadLocal(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function report(s){$('copied').textContent=s}
+$('download-txt').addEventListener('click',()=>{downloadLocal(new Blob(['\ufeff',synth()],{type:'text/plain;charset=utf-8'}),exportFilename('txt'));report('Fichier texte généré sur votre appareil.')});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(synth());report('Document copié dans le presse-papiers local.')}catch(err){report('Copie indisponible : sélectionnez le texte de l’aperçu ou téléchargez la fiche.')}});
+function clearCase(view='parcours'){
+ city='';pendingCityDep=false;S=Object.assign({},S0,{view});legacyDraft=null;exportMode='complete';liaisonNote='';liaisonDest='';liaisonParts={context:false,signs:false,risks:false,orient:false};$('legacy-notice').hidden=true;render();report('');
+}
+function resetCase(){if(confirm('Effacer toutes les saisies de cette session ? Téléchargez la fiche avant de poursuivre si vous souhaitez la conserver.')){clearCase(S.view);report('Toutes les saisies ont été effacées.');}}
+$('reset').addEventListener('click',resetCase);$('reset-session').addEventListener('click',resetCase);
+$('legacy-notice').hidden=!legacyDraft;
+$('legacy-restore').addEventListener('click',()=>{
+ if(!legacyDraft)return;
+ const v=legacyDraft;legacyDraft=null;$('legacy-notice').hidden=true;
+ S=Object.assign({},S0,{pub:PUBS[v.pub]?v.pub:'femme',dep:v.dep==='59'?'59':'62',signs:Array.isArray(v.signs)?v.signs.filter(x=>typeof x==='string'):[],risks:Array.isArray(v.risks)?v.risks.filter(x=>typeof x==='string'):[],note:typeof v.note==='string'?v.note:''});
+ location.hash='fiche';S.view='fiche';render();report('Ancienne fiche récupérée uniquement en mémoire. Téléchargez-la si nécessaire.');
+});
+$('legacy-discard').addEventListener('click',()=>{if(confirm('Effacer l’ancienne fiche de cet appareil ?')){legacyDraft=null;$('legacy-notice').hidden=true;}});
+addEventListener('pagehide',()=>{clearCase();});
 addEventListener('hashchange',route);
-const start=d=>{if(d&&d.pub)S=Object.assign({},S0,d);route()};
-window.claude?.hot?.snapshot?.(()=>S);
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+route();
+// Génération PDF intégralement côté navigateur, sans bibliothèque ni appel réseau.
+// Standard PDF A4 : texte sélectionnable pour l'alphabet WinAnsi ; rendu image si autre écriture.
+const PAGE_W=595.28,PAGE_H=841.89,MARGIN=42,CONTENT_WIDTH=PAGE_W-2*MARGIN;
+const cp1252={'€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159};
+function pdfHex(s){
+ let h='';
+ for(const ch of s){const code=ch.codePointAt(0),b=cp1252[ch]??((code>=32&&code<=126)||(code>=160&&code<=255)?code:null);if(b===null||b===undefined)return null;h+=b.toString(16).padStart(2,'0');}
+ return h;
+}
+function makePages(text){
+ const measure=document.createElement('canvas').getContext('2d');
+ const rows=[];
+ text.replace(/\r\n?/g,'\n').replace(/\t/g,'    ').split('\n').forEach((raw,i)=>{
+  const bold=i===0||/^(Signes d’alerte cochés|Éléments de danger cochés|Observations pour le dossier métier|Orientations proposées|Objet de la liaison et éléments strictement nécessaires)\s*[:(]/.test(raw);
+  const size=i===0?15:10.5, lineHeight=i===0?21:bold?17:15;
+  measure.font=(bold?'bold ':'')+size+'px Arial, sans-serif';
+  if(!raw){rows.push({text:'',size,bold:false,h:9});return;}
+  let line='';
+  // Conserver tous les caractères, y compris les très longs mots et les écritures non latines.
+  const chunks=raw.match(/\s+|\S+/gu)||[];
+  for(const chunk of chunks){
+   if(measure.measureText(line+chunk).width<=CONTENT_WIDTH-5){line+=chunk;continue;}
+   if(line.trim()){rows.push({text:line.trimEnd(),size,bold,h:lineHeight});line='';}
+   const part=chunk.trimStart();
+   for(const ch of part){
+    if(line&&measure.measureText(line+ch).width>CONTENT_WIDTH-5){rows.push({text:line,size,bold,h:lineHeight});line='';}
+    line+=ch;
+   }
+  }
+  if(line||!rows.length)rows.push({text:line.trimEnd(),size,bold,h:lineHeight});
+ });
+ const pages=[];let page=[],y=PAGE_H-66;
+ for(const row of rows){if(y-row.h<65&&page.length){pages.push(page);page=[];y=PAGE_H-66;}page.push({...row,y});y-=row.h;}
+ if(page.length)pages.push(page);return pages.length?pages:[[]];
+}
+function pdfBlob(objects){
+ const encoder=new TextEncoder(),chunks=[],offsets=[0];let length=0;
+ const push=x=>{const b=typeof x==='string'?encoder.encode(x):x;chunks.push(b);length+=b.length;};
+ push('%PDF-1.4\n%');
+ push(new Uint8Array([0xe2,0xe3,0xcf,0xd3]));push('\n');
+ objects.forEach((value,i)=>{
+  offsets.push(length);push(String(i+1)+' 0 obj\n');
+  if(Array.isArray(value))value.forEach(push);else push(value);
+  push('\nendobj\n');
+ });
+ const pos=length;
+ push('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+ offsets.slice(1).forEach(o=>push(String(o).padStart(10,'0')+' 00000 n \n'));
+ push('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+pos+'\n%%EOF\n');
+ return new Blob(chunks,{type:'application/pdf'});
+}
+function textPdf(pages){
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+ const kids=[];
+ pages.forEach((rows,i)=>{
+  const pageId=objects.length+1,streamId=pageId+1;kids.push(pageId+' 0 R');
+  const content=[];
+  const draw=(s,x,y,sz,bold=false)=>{const h=pdfHex(s);if(h===null)throw Error('Écriture hors WinAnsi');content.push('BT /'+(bold?'F2':'F1')+' '+sz+' Tf 1 0 0 1 '+x.toFixed(2)+' '+y.toFixed(2)+' Tm <'+h+'> Tj ET');};
+  content.push('0.06 0.30 0.36 rg');draw('CPTS ARTOIS LYS  ·  PARCOURS DE PRISE EN SOINS',MARGIN,PAGE_H-33,9,true);
+  content.push('0.72 0.80 0.81 RG 0.6 w '+MARGIN+' '+(PAGE_H-45)+' m '+(PAGE_W-MARGIN)+' '+(PAGE_H-45)+' l S','0.10 0.13 0.15 rg');
+  rows.forEach(r=>{if(r.text)draw(r.text,MARGIN,r.y,r.size,r.bold)});
+  content.push('0.72 0.80 0.81 RG 0.6 w '+MARGIN+' 50 m '+(PAGE_W-MARGIN)+' 50 l S','0.35 0.40 0.42 rg');
+  draw('Document confidentiel · Page '+(i+1)+' / '+pages.length,MARGIN,35,9);
+  const stream=content.join('\n')+'\n';
+  objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PAGE_W+' '+PAGE_H+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+streamId+' 0 R >>');
+  objects.push('<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream');
+ });
+ objects[1]='<< /Type /Pages /Count '+pages.length+' /Kids ['+kids.join(' ')+'] >>';
+ return pdfBlob(objects);
+}
+function imagePdf(pages){
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>',''],kids=[];
+ pages.forEach((rows,i)=>{
+  const canvas=document.createElement('canvas');canvas.width=Math.ceil(PAGE_W*2.35);canvas.height=Math.ceil(PAGE_H*2.35);
+  const ctx=canvas.getContext('2d');ctx.scale(canvas.width/PAGE_W,canvas.height/PAGE_H);ctx.fillStyle='#fff';ctx.fillRect(0,0,PAGE_W,PAGE_H);
+  ctx.fillStyle='#0f4c5c';ctx.font='bold 9px Arial, sans-serif';ctx.fillText('CPTS ARTOIS LYS · PARCOURS DE PRISE EN SOINS',MARGIN,33);
+  ctx.strokeStyle='#b8cccc';ctx.beginPath();ctx.moveTo(MARGIN,45);ctx.lineTo(PAGE_W-MARGIN,45);ctx.stroke();
+  ctx.fillStyle='#192127';rows.forEach(r=>{ctx.font=(r.bold?'bold ':'')+r.size+'px Arial, sans-serif';if(r.text)ctx.fillText(r.text,MARGIN,PAGE_H-r.y)});
+  ctx.strokeStyle='#b8cccc';ctx.beginPath();ctx.moveTo(MARGIN,PAGE_H-50);ctx.lineTo(PAGE_W-MARGIN,PAGE_H-50);ctx.stroke();
+  ctx.fillStyle='#586469';ctx.font='9px Arial, sans-serif';ctx.fillText('Document confidentiel · Page '+(i+1)+' / '+pages.length,MARGIN,PAGE_H-35);
+  const binary=atob(canvas.toDataURL('image/jpeg',.94).split(',')[1]),bytes=Uint8Array.from(binary,ch=>ch.charCodeAt(0));
+  const pageId=objects.length+1,imgId=pageId+1,streamId=pageId+2;kids.push(pageId+' 0 R');
+  objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PAGE_W+' '+PAGE_H+'] /Resources << /XObject << /Im1 '+imgId+' 0 R >> >> /Contents '+streamId+' 0 R >>');
+  objects.push(['<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\nstream\n',bytes,'\nendstream']);
+  const stream='q\n'+PAGE_W+' 0 0 '+PAGE_H+' 0 0 cm\n/Im1 Do\nQ\n';objects.push('<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream');
+  canvas.width=1;canvas.height=1;
+ });
+ objects[1]='<< /Type /Pages /Count '+pages.length+' /Kids ['+kids.join(' ')+'] >>';
+ return pdfBlob(objects);
+}
+$('download-pdf').addEventListener('click',()=>{
+ try{
+  const pages=makePages(synth());const selectable=pages.every(p=>p.every(r=>pdfHex(r.text)!==null));
+  const blob=selectable?textPdf(pages):imagePdf(pages);
+  downloadLocal(blob,exportFilename('pdf'));report(selectable?'PDF généré sur votre appareil.':'PDF généré sur votre appareil. Le texte comporte des caractères non latins : utilisez aussi le fichier .txt pour garder une version éditable.');
+ }catch(e){report('Impossible de générer le PDF sur cet appareil. Téléchargez le texte (.txt) ou copiez l’aperçu.');}
+});
 }
 </script>
 </body>
