@@ -90,11 +90,42 @@ main{padding-block:22px 40px}
 
 <section class="view" id="v-parcours">
  <div class="pubs" id="pubs"></div>
- <div class="dep"><label for="dep">Lieu de vie de la personne :</label>
-  <select id="dep">
-   <option value="62">Pas-de-Calais : Laventie, Lestrem, Fleurbaix, Sailly-sur-la-Lys, Béthunois…</option>
-   <option value="59">Nord : Merville, Estaires, La Gorgue, Haverskerque…</option>
-  </select></div>
+ <div class="dep" style="align-items:flex-start">
+  <div style="flex:1 1 270px;display:grid;gap:6px;min-width:0">
+   <label for="city"><b>Lieu de vie de la personne : commune</b></label>
+   <input id="city" type="text" list="cities" maxlength="70" autocomplete="off" placeholder="Ex. Laventie, Merville…" aria-describedby="city-hint" style="width:100%;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)">
+   <datalist id="cities">
+   <option value="Calonne-sur-la-Lys" label="Pas-de-Calais (62)"></option>
+   <option value="Estaires" label="Nord (59)"></option>
+   <option value="Festubert" label="Pas-de-Calais (62)"></option>
+   <option value="Fleurbaix" label="Pas-de-Calais (62)"></option>
+   <option value="Haverskerque" label="Nord (59)"></option>
+   <option value="Hinges" label="Pas-de-Calais (62)"></option>
+   <option value="La Couture" label="Pas-de-Calais (62)"></option>
+   <option value="La Gorgue" label="Nord (59)"></option>
+   <option value="Laventie" label="Pas-de-Calais (62)"></option>
+   <option value="Lestrem" label="Pas-de-Calais (62)"></option>
+   <option value="Locon" label="Pas-de-Calais (62)"></option>
+   <option value="Lorgies" label="Pas-de-Calais (62)"></option>
+   <option value="Merville" label="Nord (59)"></option>
+   <option value="Mont-Bernanchon" label="Pas-de-Calais (62)"></option>
+   <option value="Neuve-Chapelle" label="Pas-de-Calais (62)"></option>
+   <option value="Richebourg" label="Pas-de-Calais (62)"></option>
+   <option value="Sailly-sur-la-Lys" label="Pas-de-Calais (62)"></option>
+   <option value="Vieille-Chapelle" label="Pas-de-Calais (62)"></option>
+   </datalist>
+   <small id="city-hint" style="color:var(--mute)">Indiquez uniquement la commune (pas d'adresse ni de donnée nominative).</small>
+  </div>
+  <div style="flex:1 1 220px;display:grid;gap:6px;min-width:0">
+   <label for="dep"><b>Département de rattachement</b></label>
+   <select id="dep" style="width:100%" aria-describedby="city-status">
+    <option value="" disabled>Choisir le département</option>
+    <option value="62">Pas-de-Calais (62)</option>
+    <option value="59">Nord (59)</option>
+   </select>
+   <small id="city-status" role="status" style="color:var(--mute)">Sélectionnez le département si nécessaire.</small>
+  </div>
+ </div>
  <div class="flow">
   <ol class="steps" id="steps"></ol>
   <article class="panel" id="panel" aria-live="polite"></article>
@@ -287,6 +318,20 @@ const S0={view:'parcours',pub:'femme',dep:'62',step:0,signs:[],risks:[],q:'',fpu
 let S=Object.assign({},S0);
 try{const v=JSON.parse(localStorage.getItem('vif-cpts')||'null');if(v)S=Object.assign({},S0,v)}catch(e){}
 const save=()=>{try{localStorage.setItem('vif-cpts',JSON.stringify(S))}catch(e){}};
+// La commune est conservée uniquement en mémoire pendant la consultation.
+let city='',pendingCityDep=false;
+const municipalities={'62':["Calonne-sur-la-Lys","La Couture","Festubert","Fleurbaix","Hinges","Laventie","Lestrem","Locon","Lorgies","Mont-Bernanchon","Neuve-Chapelle","Richebourg","Sailly-sur-la-Lys","Vieille-Chapelle"],'59':["Estaires","Haverskerque","La Gorgue","Merville"]};
+const normCity=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-’']/g,' ').replace(/\s+/g,' ').trim();
+const findCity=s=>Object.entries(municipalities).flatMap(([dep,cs])=>cs.map(name=>({dep,name}))).find(c=>normCity(c.name)===normCity(s));
+const depName=()=>pendingCityDep?'département à préciser':S.dep==='62'?'Pas-de-Calais':'Nord';
+function updateLocation(){
+ if($('city').value!==city)$('city').value=city;
+ const match=findCity(city);
+ $('dep').value=pendingCityDep?'':S.dep;
+ $('dep').disabled=!!match;
+ $('city-status').textContent=match?'Département identifié automatiquement : '+depName()+'.':pendingCityDep?'Commune hors suggestions : choisissez le département avant l’orientation locale.':city.trim()?'Département renseigné manuellement.':'Sélectionnez le département ou commencez à saisir la commune.';
+ $('city-status').style.color=pendingCityDep?'var(--acc)':'var(--mute)';
+}
 
 const card=r=>`<div class="box res"><span class="cat">${esc(r.c)}</span><h3>${esc(r.n)}</h3>${(r.t||[]).map(telLink).join(' ')}${r.m?`<p>${esc(r.m)}</p>`:''}${r.w?`<p><a href="${esc(r.w)}">${esc(r.w.replace(/^https?:\/\//,''))}</a></p>`:''}<p>${esc(r.i)}</p></div>`;
 const pick=ids=>ids.map(id=>R.find(r=>r.id===id)).filter(Boolean);
@@ -303,6 +348,7 @@ function level(){
 
 function orient(){
  const p=S.pub,d=S.dep;
+ if(pendingCityDep)return pick(p==='enfant'?['119','15','17']:p==='auteur'?['auteur']:p==='femme'?['3919','116','17','115']:['116','17','115']);
  if(p==='femme')return pick(['vieactive','pj',forDep('isg62','isg59'),forDep('cidff62','cidff59'),forDep('fv62','fv59'),forDep('mds','mns'),d==='59'?'solfa':'echappee','3919',forDep('pf62','pf59'),'mavie','arshdf']);
  if(p==='homme')return pick(['116','pj',forDep('fv62','fv59'),forDep('cidff62','cidff59'),forDep('isg62','isg59'),forDep('mds','mns'),'cmi','crp']);
  if(p==='enfant')return pick(['119',forDep('crip62','mns'),'proc','15','arras',forDep('mds','mns'),forDep('fv62','fv59'),'vieactive',d==='62'?'belles':'mavie']);
@@ -318,8 +364,8 @@ function stepsFor(){
  {t:'Poser la question',who:aut?'Médecin, infirmier·e, psychologue':'Tout professionnel, en entretien seul à seul',h:`<h2>Poser la question</h2><p>${kid?'Parlez à l\'enfant seul, avec des mots adaptés à son âge, sans suggérer de réponse.':aut?'Une question ouverte, sans jugement, permet souvent à la personne de reconnaître des comportements violents.':'Dépister de façon systématique, toujours hors de la présence du partenaire ou d\'un proche. Utiliser un·e interprète professionnel·le, jamais l\'entourage.'}</p>${qs.map(q=>`<p class="say">${esc(q)}</p>`).join('')}${!kid&&!aut?'<p><b>Signaux indirects :</b> âge et contexte du premier rapport, troubles sexuels, conduites dissociantes, mutilations sexuelles.</p>':''}`},
  {t:aut?'Accueillir la parole':'Accueillir le « oui »',who:'Celui ou celle qui reçoit la parole',h:aut?`<h2>Accueillir la parole</h2><ul><li>Nommer les faits comme des violences, interdites par la loi.</li><li>Ne pas minimiser ni excuser ; ne pas proposer de thérapie de couple ou de médiation en contexte de violences.</li><li>Repérer le danger pour la victime et les enfants : <a href="#danger">évaluer le danger</a>.</li><li>Orienter vers le 08 019 019 11 et un suivi spécialisé (addictologie, soins psychiques).</li></ul><div class="warn">Si des enfants sont exposés, la protection de l'enfance s'applique : voir le parcours « Enfant ».</div>`:`<h2>Accueillir le « oui »</h2><p>Laisser la personne aux commandes : elle peut ne pas vouloir en parler, vouloir des informations seulement, ou raconter son histoire. Écoute active, pas d'interruption ni de jugement, reformuler, prendre des notes.</p><h3>Les 5 phrases essentielles${kid?' (enfant)':''}</h3>${ph.map(x=>`<p class="say">${esc(x)}</p>`).join('')}<p>Puis préciser : type de violences, passées ou actuelles, uniques ou répétées, personnes ressources au courant, procédures engagées.</p>`},
  {t:'Évaluer le danger',who:'Professionnel de santé, en lien avec le réseau',h:(()=>{const L=level();return`<h2>Évaluer le danger</h2><div class="meter ${L[0]}"><div class="dot">${S.risks.length}</div><div><b>${esc(L[1])}</b><br>${esc(L[2])}</div></div><p>Fréquence et gravité, menaces de mort, strangulation, arme, antécédents de l'agresseur·e, grossesse, séparation, conduites auto-agressives, danger pour les enfants ou l'entourage.</p><p><a href="#danger">Remplir la grille d'aide à l'évaluation</a></p>`})()},
- {t:kid?'Protéger et signaler':'Protéger et constater',who:kid?'Tout professionnel (obligation légale)':'Médecin, sage-femme',h:kid?`<h2>Protéger et signaler</h2><div class="warn"><b>Danger grave ou violences commises :</b> signalement au procureur de la République (TJ de Béthune, 03 21 68 72 00), par téléphone si urgence puis par écrit, copie à la CRIP. <b>Danger ou risque de danger :</b> information préoccupante à la CRIP${S.dep==='62'?' du Pas-de-Calais (informationspreoccupantes@pasdecalais.fr, 03 21 21 89 89)':' du Nord, via la Maison Nord Solidarités du lieu de vie (03 59 73 43 30 pour Bailleul-Merville)'}.</div><ul><li>On signale un doute, pas une certitude : l'évaluation revient aux services compétents.</li><li>Informer les parents sauf si cela met l'enfant en danger ; informer l'enfant.</li><li>Rapporter les propos de l'enfant entre guillemets, décrire sans interpréter.</li><li>En cas de besoin de soins ou de constatations, orienter vers les urgences pédiatriques du centre hospitalier.</li><li>Si la mère est aussi victime, ouvrir en parallèle le parcours « Femme victime ».</li></ul>`:`<h2>Protéger et constater</h2><ul><li>Certificat médical descriptif ou attestation, remis à la personne, double conservé au dossier. Mentionner le retentissement psychique et l'ITT.</li><li>Arrêt de travail si besoin ; contre-indication aux rapports sexuels si violences sexuelles.</li><li>Violences sexuelles récentes : traitement post-exposition (dans les 48 h), contraception d'urgence, dépistage IST.</li><li>Construire un plan de sécurité : numéros utiles, sac prêt, lieu sûr, code avec un proche.</li><li>Informer sur la plainte (aucune obligation, ni délai court), la main courante, l'ordonnance de protection.</li><li>Signalement au procureur sans accord possible si la personne, sous emprise, est en danger immédiat et ne peut se protéger : l'en informer.</li></ul>`},
- {t:'Orienter',who:'Professionnel + structures du réseau',h:`<h2>Orienter : ressources proposées</h2><p>Sélection pour ce public, ${S.dep==='62'?'Pas-de-Calais':'Nord'}. Avec l'accord de la personne, appelez devant elle ou donnez un rendez-vous précis plutôt qu'un simple numéro.</p>${hom?'<div class="warn">Le 3919 et l\'accueil de jour de La Vie Active accueillent les femmes. Pour un homme victime : 116 006, France Victimes, CIDFF, Point Justice, intervenant·e social·e en gendarmerie.</div>':''}${aut?'<div class="warn">Les ressources locales dédiées aux auteurs sont à compléter avec le réseau VIF de l\'arrondissement.</div>':''}<div class="grid">${orient().map(card).join('')}</div>`},
+ {t:kid?'Protéger et signaler':'Protéger et constater',who:kid?'Tout professionnel (obligation légale)':'Médecin, sage-femme',h:kid?`<h2>Protéger et signaler</h2><div class="warn"><b>Danger grave ou violences commises :</b> signalement au procureur de la République${pendingCityDep?' (département à préciser)':' (TJ de Béthune, 03 21 68 72 00)'}, par téléphone si urgence puis par écrit, copie à la CRIP. <b>Danger ou risque de danger :</b> information préoccupante à la CRIP${pendingCityDep?' (département à préciser)':S.dep==='62'?' du Pas-de-Calais (informationspreoccupantes@pasdecalais.fr, 03 21 21 89 89)':' du Nord, via la Maison Nord Solidarités du lieu de vie (03 59 73 43 30 pour Bailleul-Merville)'}.</div><ul><li>On signale un doute, pas une certitude : l'évaluation revient aux services compétents.</li><li>Informer les parents sauf si cela met l'enfant en danger ; informer l'enfant.</li><li>Rapporter les propos de l'enfant entre guillemets, décrire sans interpréter.</li><li>En cas de besoin de soins ou de constatations, orienter vers les urgences pédiatriques du centre hospitalier.</li><li>Si la mère est aussi victime, ouvrir en parallèle le parcours « Femme victime ».</li></ul>`:`<h2>Protéger et constater</h2><ul><li>Certificat médical descriptif ou attestation, remis à la personne, double conservé au dossier. Mentionner le retentissement psychique et l'ITT.</li><li>Arrêt de travail si besoin ; contre-indication aux rapports sexuels si violences sexuelles.</li><li>Violences sexuelles récentes : traitement post-exposition (dans les 48 h), contraception d'urgence, dépistage IST.</li><li>Construire un plan de sécurité : numéros utiles, sac prêt, lieu sûr, code avec un proche.</li><li>Informer sur la plainte (aucune obligation, ni délai court), la main courante, l'ordonnance de protection.</li><li>Signalement au procureur sans accord possible si la personne, sous emprise, est en danger immédiat et ne peut se protéger : l'en informer.</li></ul>`},
+ {t:'Orienter',who:'Professionnel + structures du réseau',h:`<h2>Orienter : ressources proposées</h2><p>Sélection pour ce public, ${esc(depName())}. ${pendingCityDep?'Précisez le département pour retrouver les ressources locales. ':''}Avec l'accord de la personne, appelez devant elle ou donnez un rendez-vous précis plutôt qu'un simple numéro.</p>${hom?'<div class="warn">Le 3919 et l\'accueil de jour de La Vie Active accueillent les femmes. Pour un homme victime : 116 006, France Victimes, CIDFF, Point Justice, intervenant·e social·e en gendarmerie.</div>':''}${aut?'<div class="warn">Les ressources locales dédiées aux auteurs sont à compléter avec le réseau VIF de l\'arrondissement.</div>':''}<div class="grid">${orient().map(card).join('')}</div>`},
  {t:'Coordonner et suivre',who:'Médecin traitant, CPTS, structures',h:`<h2>Coordonner et suivre</h2><ol><li><b>Désigner un·e référent·e</b> du suivi (souvent le médecin traitant ou la sage-femme) ; partager avec l'accord de la personne.</li><li><b>Transmettre une fiche de liaison</b> sans nom à la structure : <a href="#fiche">préparer la fiche de synthèse</a>.</li><li><b>Fixer un prochain rendez-vous</b> proche ; s'adapter à son rythme, elle peut revenir plusieurs fois avant d'agir.</li><li><b>Faire le retour</b> avec la structure : la personne est-elle accompagnée ? Les enfants sont-ils protégés ?</li><li><b>Soins du psychotraumatisme</b> : orientation psychologique, suivi des conséquences somatiques.</li><li><b>Situation complexe</b> : solliciter la CPTS (06 80 42 91 43) pour réunir les partenaires.</li></ol><p>Prendre soin de soi aussi : le traumatisme vicariant existe, parlez-en entre collègues.</p>`}
  ];
 }
@@ -328,7 +374,7 @@ function render(){
  $('tabs').innerHTML=VIEWS.map(([k,t])=>`<a href="#${k}" class="${S.view===k?'on':''}">${t}</a>`).join('');
  VIEWS.forEach(([k])=>$('v-'+k).classList.toggle('on',S.view===k));
  $('pubs').innerHTML=Object.entries(PUBS).map(([k,v])=>`<button class="pub ${S.pub===k?'on':''}" data-pub="${k}" aria-pressed="${S.pub===k}"><b>${v.t}</b><small>${v.s}</small></button>`).join('');
- $('dep').value=S.dep;
+ updateLocation();
  const st=stepsFor();if(S.step>=st.length)S.step=0;
  $('steps').innerHTML=st.map((s,i)=>`<li><button data-step="${i}" class="${i===S.step?'on':i<S.step?'done':''}"><i>${i+1}</i><span>${s.t}</span></button></li>`).join('');
  const s=st[S.step];
@@ -353,7 +399,7 @@ function synth(){
  const rk=RISKS.flatMap(([c,h,l])=>l.map((x,j)=>[c+j,h+' : '+x])).filter(([k])=>S.risks.includes(k)).map(([,x])=>'- '+x);
  const L=level();
  const d=new Date(),date=`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
- return ['FICHE DE SYNTHÈSE – PARCOURS VIOLENCES (sans données nominatives)','Date : '+date,'Public : '+PUBS[S.pub].t+' – '+(S.dep==='62'?'Pas-de-Calais':'Nord'),'','Signes d\'alerte observés :',sg.length?sg.join('\n'):'- aucun coché','','Éléments de danger :',rk.length?rk.join('\n'):'- aucun coché','Niveau estimé : '+L[1]+' – '+L[2],'','Éléments transmis :',S.note||'- à compléter','','Orientations proposées :',orient().map(r=>'- '+r.n+((r.t||[]).length?' : '+r.t.join(' / '):'')).join('\n'),'','Professionnel·le référent·e du suivi : ………………','Prochain rendez-vous : ………………','Accord de la personne pour le partage d\'informations : oui / non'].join('\n');
+ return ['FICHE DE SYNTHÈSE – PARCOURS VIOLENCES (sans données nominatives)','Date : '+date,'Public : '+PUBS[S.pub].t+' – '+depName(),...(city.trim()?['Commune : '+city.trim()]:[]),'','Signes d\'alerte observés :',sg.length?sg.join('\n'):'- aucun coché','','Éléments de danger :',rk.length?rk.join('\n'):'- aucun coché','Niveau estimé : '+L[1]+' – '+L[2],'','Éléments transmis :',S.note||'- à compléter','','Orientations proposées :',orient().map(r=>'- '+r.n+((r.t||[]).length?' : '+r.t.join(' / '):'')).join('\n'),'','Professionnel·le référent·e du suivi : ………………','Prochain rendez-vous : ………………','Accord de la personne pour le partage d\'informations : oui / non'].join('\n');
 }
 
 function route(){const h=location.hash.slice(1);if(VIEWS.some(([k])=>k===h))S.view=h;else if(!h)S.view=S.view||'parcours';render();save()}
@@ -369,16 +415,17 @@ document.addEventListener('change',e=>{
  const t=e.target;
  if(t.dataset.sign){S.signs=t.checked?[...S.signs,t.dataset.sign]:S.signs.filter(k=>k!==t.dataset.sign)}
  else if(t.dataset.risk){S.risks=t.checked?[...S.risks,t.dataset.risk]:S.risks.filter(k=>k!==t.dataset.risk)}
- else if(t.id==='dep')S.dep=t.value;
+ else if(t.id==='dep'){if(!['62','59'].includes(t.value))return;S.dep=t.value;pendingCityDep=false;}
  else if(t.id==='fpub')S.fpub=t.value;
  else if(t.id==='fdep')S.fdep=t.value;
  else return;
  render();save();
 });
+$('city').addEventListener('input',e=>{city=e.target.value;const match=findCity(city);if(match){S.dep=match.dep;pendingCityDep=false;}else{pendingCityDep=!!city.trim();}render();save()});
 $('q').addEventListener('input',e=>{S.q=e.target.value;const p=e.target.selectionStart;render();$('q').focus();$('q').setSelectionRange(p,p);save()});
 $('note').addEventListener('input',e=>{S.note=e.target.value;$('synth').textContent=synth();save()});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(synth());$('copied').textContent='Fiche copiée'}catch(err){$('copied').textContent='Copie refusée : sélectionnez le texte ci-dessous'}});
-$('reset').addEventListener('click',()=>{S=Object.assign({},S0,{view:'fiche'});render();save();$('copied').textContent='Fiche effacée'});
+$('reset').addEventListener('click',()=>{city='';pendingCityDep=false;S=Object.assign({},S0,{view:'fiche'});render();save();$('copied').textContent='Fiche effacée'});
 addEventListener('hashchange',route);
 const start=d=>{if(d&&d.pub)S=Object.assign({},S0,d);route()};
 window.claude?.hot?.snapshot?.(()=>S);
