@@ -283,11 +283,18 @@ main{padding-block:22px 40px}
 .tel{font:700 19px system-ui,sans-serif;color:var(--teal);text-decoration:none}
 .res p{margin:0;color:var(--mute);font-size:15px}
 .cat{font-size:13px;font-weight:700;color:var(--acc);text-transform:none}
+.partner-contribution{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;background:var(--card);border:1px solid var(--teal);border-left:5px solid var(--teal);padding:18px;border-radius:14px;margin:0 0 20px}
+.partner-contribution>div{flex:1 1 270px}.partner-contribution h3{margin:0 0 8px;color:var(--teal);font-size:19px}.partner-contribution p{margin:6px 0;color:var(--mute);font-size:15px}.partner-link{display:inline-block;text-decoration:none;text-align:center;flex:0 1 auto;max-width:100%}
+@media(max-width:600px){.partner-link{flex:1 1 100%}}
 </style>
 <section class="view" id="v-ressources">
  <h2>Ressources du territoire</h2>
- <p class="lead">Annuaire en construction des acteurs nationaux, régionaux, locaux et associatifs : ressources de la formation, La Vie Active, liste du réseau VIF diffusée par la CCFL, dispositifs régionaux et associations de proximité. Coordonnées relevées en décembre 2026, à valider avec le réseau. Une structure manque ? Signalez-la à la CPTS : contact@cptsartoislys.fr.</p>
- <div class="quick-row"><button type="button" class="btn" id="filter-case">Filtrer selon la situation</button><button type="button" class="btn ghost" id="filter-all">Afficher toutes les ressources</button></div>
+ <p class="lead">Annuaire en construction des acteurs nationaux, régionaux, locaux et associatifs : ressources de la formation, La Vie Active, liste du réseau VIF diffusée par la CCFL, dispositifs régionaux et associations de proximité. Coordonnées relevées en décembre 2026, à valider avec le réseau. Les informations sont actualisées après validation de la CPTS.</p>
+ <aside class="partner-contribution" aria-label="Contribution des partenaires">
+  <div><h3>Partenaires : enrichissez l’annuaire territorial</h3><p>Une structure, une permanence ou un dispositif manque ? Proposez un ajout, une correction ou un retrait. La CPTS vérifie chaque proposition avant publication.</p><p><strong>Aucune donnée patient :</strong> le formulaire de contribution est distinct de la consultation et ne transmet aucune de ses saisies.</p></div>
+  <a class="btn partner-link" href="https://www.cptsartoislys.fr/contribuer-a-lannuaire-violences-conjugales-et-intrafamiliales/" target="_blank" rel="noopener noreferrer">Proposer une ressource ↗</a>
+ </aside>
+ <div class="quick-row"><button type="button" class="btn" id="filter-case">Filtrer selon la situation</button><button type="button" class="btn ghost" id="filter-all">Afficher toutes les ressources</button><button type="button" class="btn ghost" id="filter-belles">Les Belles Racines – soutien à la parentalité</button></div>
  <div class="filters">
   <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Rechercher : hébergement, juridique, Béthune…" aria-label="Rechercher une ressource">
   <select id="fpub" aria-label="Public"><option value="">Tous les publics</option><option value="victime">Victime adulte</option><option value="enfant">Enfant</option><option value="auteur">Auteur·e</option><option value="pro">Professionnel·le</option></select>
@@ -412,7 +419,7 @@ const R=[
  {id:'pf59',n:'Planning familial du Littoral, Dunkerque',c:'Santé sexuelle',p:'femme homme enfant pro',d:'59',t:['03 28 59 18 08'],m:'p-f-d-l@wanadoo.fr',i:'Accueil, écoute, contraception, IVG, IST, violences.'},
  {id:'crip62',n:'CRIP du Pas-de-Calais',c:'Protection de l\'enfance',p:'enfant pro',d:'62',t:['03 21 21 89 89'],m:'informationspreoccupantes@pasdecalais.fr',i:'Transmission des informations préoccupantes concernant un mineur en danger ou en risque de danger.'},
  {id:'proc',n:'Procureur de la République, TJ de Béthune',c:'Justice',p:'enfant femme homme pro',d:'62 59',t:['03 21 68 72 00'],m:'accueil-bethune@justice.fr',i:'Place Lamartine, Béthune. Signalement d\'un mineur victime, ou d\'un majeur dans les cas prévus par la loi. Pour les communes du Nord de la CCFL, vérifier le tribunal compétent.'},
- {id:'belles',n:'Les Belles Racines',c:'Association locale, parentalité',p:'femme homme enfant pro',d:'62',m:'lesbellesracines@gmail.com',i:'Soutien à la parentalité : cafés parents, ateliers parents et parents-enfants, conférences, accompagnement individuel, dressing solidaire. Ouverte à tous, dans la confidentialité. 1910 rue de la Lys, Sailly-sur-la-Lys (siège à Lestrem). Relais de proximité pour les familles, en complément d\'une structure spécialisée.'},
+ {id:'belles',n:'Les Belles Racines',c:'Association locale, parentalité',p:'femme homme enfant pro',d:'62',m:'lesbellesracines@gmail.com',w:'https://www.helloasso.com/associations/les-belles-racines',i:'Soutien à la parentalité : cafés parents, ateliers parents et parents-enfants, conférences, accompagnement individuel, dressing solidaire. Ouverte à tous, dans la confidentialité. 1910 rue de la Lys, Sailly-sur-la-Lys (siège à Lestrem). Relais de proximité pour les familles, en complément d’une structure spécialisée dans les violences. Confirmer les coordonnées et modalités d’accueil auprès de l’association.'},
  {id:'mpt',n:'Maison pour Tous, centre social de Sailly-sur-la-Lys',c:'Accompagnement social',p:'femme homme enfant pro',d:'62',t:['03 21 02 22 74'],m:'csc@sailly.info',i:'3370 rue de la Lys, Sailly-sur-la-Lys. Lieu de proximité, d\'écoute et de lien social pour les habitants et les familles.'},
  {id:'fs',n:'France services Flandre Lys',c:'Accès au droit',p:'femme homme pro',d:'59 62',t:['03 76 04 44 30'],i:'Prise de rendez-vous pour les permanences du Point Justice et de La Vie Active sur le territoire de la CCFL.'},
  {id:'ccfl',n:'Communauté de communes Flandre Lys',c:'Réseau VIF',p:'pro',d:'59 62',t:['03 28 50 14 90'],m:'contact@cc-flandrelys.fr',i:'500 rue de la Lys, La Gorgue. Membre du réseau VIF de l\'arrondissement de Béthune ; référents VIF formés dans les communes, kit et fiches réflexes.'},
@@ -518,9 +525,9 @@ function orient(){
  const p=effectivePub(),d=S.dep;
  if(!p)return pick(['17','15','114','116','119']);
  if(pendingCityDep||!['59','62'].includes(d))return pick(p==='enfant'?['119','15','17']:p==='auteur'?['auteur']:p==='femme'?['3919','116','17','115']:['116','17','115']);
- if(p==='femme')return pick(['vieactive','pj',forDep('isg62','isg59'),forDep('cidff62','cidff59'),forDep('fv62','fv59'),forDep('mds','mns'),d==='59'?'solfa':'echappee','3919',forDep('pf62','pf59'),'mavie','arshdf']);
- if(p==='homme')return pick(['116','pj',forDep('fv62','fv59'),forDep('cidff62','cidff59'),forDep('isg62','isg59'),forDep('mds','mns'),'cmi','crp']);
- if(p==='victime')return pick(['116','17','15','114','115','pj',forDep('fv62','fv59'),forDep('cidff62','cidff59'),forDep('isg62','isg59'),forDep('mds','mns'),'cmi','crp']).filter(r=>r.p.includes('femme')&&r.p.includes('homme'));
+ if(p==='femme')return pick(['vieactive','pj',forDep('isg62','isg59'),forDep('cidff62','cidff59'),forDep('fv62','fv59'),forDep('mds','mns'),d==='59'?'solfa':'echappee','3919',forDep('pf62','pf59'),'mavie','arshdf',...(d==='62'?['belles']:[])]);
+ if(p==='homme')return pick(['116','pj',forDep('fv62','fv59'),forDep('cidff62','cidff59'),forDep('isg62','isg59'),forDep('mds','mns'),'cmi','crp',...(d==='62'?['belles']:[])]);
+ if(p==='victime')return pick(['116','17','15','114','115','pj',forDep('fv62','fv59'),forDep('cidff62','cidff59'),forDep('isg62','isg59'),forDep('mds','mns'),'cmi','crp',...(d==='62'?['belles']:[])]).filter(r=>r.p.includes('femme')&&r.p.includes('homme'));
  if(p==='enfant')return pick(['119',forDep('crip62','mns'),'proc','15','arras',forDep('mds','mns'),forDep('fv62','fv59'),'vieactive',d==='62'?'belles':'mavie']);
  return pick(['auteur','pj',forDep('fv62','fv59'),'proc']);
 }
@@ -650,6 +657,7 @@ document.addEventListener('click',e=>{
  if(jump){S.step=+jump.dataset.jump;S.view='parcours';location.hash='parcours';render();$('panel').scrollIntoView({block:'start'});return;}
  if(e.target.closest('#clear-risks')){if(S.risks.length&&confirm('Décocher uniquement les éléments de danger ?')){S.risks=[];refreshRiskFeedback();refreshExport();}return;}
  if(e.target.closest('#filter-case')){S.fpub=S.pub||'';S.fdep=pendingCityDep||!['59','62'].includes(S.dep)?'':S.dep;S.q='';render();return;}
+ if(e.target.closest('#filter-belles')){S.fpub='';S.fdep='';S.q='Les Belles Racines';render();$('q').focus();return;}
  if(e.target.closest('#filter-all')){S.fpub='';S.fdep='';S.q='';render();return;}
  if(e.target.closest('#other-city')){cityChoice='other';city='';S.dep='';pendingCityDep=false;render();$('city').focus();return;}
  if(e.target.closest('[data-after-signs]')){
