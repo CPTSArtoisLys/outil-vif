@@ -290,7 +290,7 @@ main{padding-block:22px 40px}
  <div class="quick-row"><button type="button" class="btn" id="filter-case">Filtrer selon la situation</button><button type="button" class="btn ghost" id="filter-all">Afficher toutes les ressources</button></div>
  <div class="filters">
   <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Rechercher : hébergement, juridique, Béthune…" aria-label="Rechercher une ressource">
-  <select id="fpub" aria-label="Public"><option value="">Tous les publics</option><option value="victime">Victime adulte – tous profils (ressources communes)</option><option value="femme">Femme victime</option><option value="homme">Homme victime</option><option value="enfant">Enfant</option><option value="auteur">Auteur·e</option><option value="pro">Professionnel·le</option></select>
+  <select id="fpub" aria-label="Public"><option value="">Tous les publics</option><option value="victime">Victime adulte</option><option value="enfant">Enfant</option><option value="auteur">Auteur·e</option><option value="pro">Professionnel·le</option></select>
   <select id="fdep" aria-label="Département"><option value="">Nord et Pas-de-Calais</option><option value="62">Pas-de-Calais</option><option value="59">Nord</option></select>
  </div>
  <p id="dir-status" role="status"></p>
@@ -569,7 +569,7 @@ function render(){
  $('risk-note').value=S.dangerNote;
  $('q').value=S.q;$('fpub').value=S.fpub;$('fdep').value=S.fdep;
  const q=S.q.toLowerCase();
- const list=R.filter(r=>(!S.fpub||(S.fpub==='victime'?r.p.includes('femme')&&r.p.includes('homme'):r.p.includes(S.fpub)))&&(!S.fdep||r.d.includes(S.fdep))&&(!q||(r.n+r.c+r.i+(r.t||[]).join(' ')).toLowerCase().includes(q)));
+ const list=R.filter(r=>(!S.fpub||(S.fpub==='victime'?(r.p.includes('femme')||r.p.includes('homme')):r.p.includes(S.fpub)))&&(!S.fdep||r.d.includes(S.fdep))&&(!q||(r.n+r.c+r.i+(r.t||[]).join(' ')).toLowerCase().includes(q)));
  const ORD=['Urgence','Écoute nationale','Ressource régionale','Justice et forces de l\'ordre','Justice','Protection de l\'enfance','Accompagnement spécialisé','Aide aux victimes','Accès au droit','Accompagnement social','Santé sexuelle','Association locale, parentalité','Réseau VIF','Appui aux professionnels'];
  list.sort((a,b)=>ORD.indexOf(a.c)-ORD.indexOf(b.c));
  $('dir').innerHTML=list.length?list.map(card).join(''):'<p>Aucune ressource ne correspond. Modifiez la recherche ou affichez toutes les ressources.</p>';
@@ -649,7 +649,7 @@ document.addEventListener('click',e=>{
  const jump=e.target.closest('[data-jump]');
  if(jump){S.step=+jump.dataset.jump;S.view='parcours';location.hash='parcours';render();$('panel').scrollIntoView({block:'start'});return;}
  if(e.target.closest('#clear-risks')){if(S.risks.length&&confirm('Décocher uniquement les éléments de danger ?')){S.risks=[];refreshRiskFeedback();refreshExport();}return;}
- if(e.target.closest('#filter-case')){S.fpub=effectivePub()||'';S.fdep=pendingCityDep||!['59','62'].includes(S.dep)?'':S.dep;S.q='';render();return;}
+ if(e.target.closest('#filter-case')){S.fpub=S.pub||'';S.fdep=pendingCityDep||!['59','62'].includes(S.dep)?'':S.dep;S.q='';render();return;}
  if(e.target.closest('#filter-all')){S.fpub='';S.fdep='';S.q='';render();return;}
  if(e.target.closest('#other-city')){cityChoice='other';city='';S.dep='';pendingCityDep=false;render();$('city').focus();return;}
  if(e.target.closest('[data-after-signs]')){
@@ -683,8 +683,7 @@ document.addEventListener('change',e=>{
  else if(t.dataset.resource){S.selectedResources=t.checked?[...new Set([...S.selectedResources,t.dataset.resource])]:S.selectedResources.filter(k=>k!==t.dataset.resource);refreshResourceSelection();refreshExport();return;}
  else if(t.dataset.caseField){S[t.dataset.caseField]=t.value;refreshExport();return;}
  else if(t.name==='victim-gender'){
-  const previous=effectivePub();S.gender=['femme','homme'].includes(t.value)?t.value:'';
-  if(S.fpub===previous)S.fpub=effectivePub();
+  S.gender=['femme','homme'].includes(t.value)?t.value:'';
   render();return;
  }
  else if(t.name==='export-mode'){exportMode=t.value==='liaison'?'liaison':'complete';$('copied').textContent='';refreshExport();return;}
