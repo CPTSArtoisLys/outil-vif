@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcours violences conjugales et intrafamiliales</title>
+<meta name="claude:search" content="Outil interactif pour les professionnels de santé : repérer, évaluer le danger, accueillir et orienter les victimes de violences conjugales et intrafamiliales (femmes, hommes, enfants) et les auteurs. Parcours coordonné étape par étape, grille d'aide à l'évaluation du danger, annuaire filtrable des ressources locales et fiche de synthèse à copier. Aide-mémoire type guide de poche ou boîte à outils VIF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f5,#0d1d22);--card:light-dark(#fff,#15292f);--ink:light-dark(#13262c,#e6efee);--mute:light-dark(#4d6268,#9fb4b6);--teal:light-dark(#0f4c5c,#5fb3c4);--deep:#0f4c5c;--sand:light-dark(#e6ddcf,#233a40);--acc:light-dark(#d8461e,#ff7a52);--line:light-dark(#d5dcdc,#2a4249);--red:light-dark(#b3261e,#ff6b61);--ora:light-dark(#b85c00,#ffad4d);--yel:light-dark(#7a6400,#e6cb4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+a{color:var(--teal)}button,input,select{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;padding-block:26px 22px;align-items:end}
+.top h1{font-size:clamp(28px,4.4vw,46px);color:#fff}
+.top p{margin:0;color:#cfe5e8;max-width:62ch}
+.sos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sos div{background:#ffffff14;border:1px solid #ffffff30;border-radius:10px;padding:8px 10px}
+.sos b{display:block;font:800 24px Sora,sans-serif;color:#fff}
+.sos span{font-size:13px;color:#cfe5e8}
+.sos .hot{background:#d8461e;border-color:#d8461e}.sos .hot span{color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);border-top:1px solid #ffffff25}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#cfe5e8;text-decoration:none;padding:12px 14px;min-height:44px;border-bottom:3px solid transparent;font-weight:700}
+nav a.on{color:#fff;border-color:var(--acc)}
+@media(max-width:820px){.top .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.sos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div>
+   <h1>Violences conjugales et intrafamiliales : repérer, protéger, orienter</h1>
+   <p style="display:inline-block;background:#d8461e;color:#fff;border-radius:99px;padding:2px 12px;margin-bottom:10px;font-size:14px">Version de travail, en cours de construction avec les partenaires</p>
+   <p>Parcours coordonné pour les professionnels de santé du territoire de la CPTS Artois Lys et de la Flandre Lys. Choisissez le public, suivez les étapes, cochez ce que vous observez : l'outil propose les ressources et prépare une fiche de synthèse.</p>
+  </div>
+  <div class="sos" aria-label="Numéros d'urgence">
+   <div class="hot"><b>17</b><span>Police / gendarmerie, danger immédiat</span></div>
+   <div><b>114</b><span>Alerte par SMS</span></div>
+   <div><b>3919</b><span>Violences Femmes Info</span></div>
+   <div><b>119</b><span>Enfance en danger</span></div>
+  </div>
+ </div>
+</header>
+<nav aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+
+<style>
+main{padding-block:22px 40px}
+.view{display:none}.view.on{display:block}
+.pubs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.pub{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;text-align:left;cursor:pointer;color:var(--ink);min-height:44px}
+.pub b{display:block;font-family:Sora,sans-serif;font-size:17px}
+.pub small{color:var(--mute)}
+.pub.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.dep{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 18px;color:var(--mute)}
+.dep select{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+.flow{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;position:sticky;top:64px;display:grid;gap:4px}
+.steps button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;border-radius:10px;padding:9px 10px;color:var(--ink);cursor:pointer;min-height:44px}
+.steps i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 14px Sora,sans-serif;font-style:normal;background:var(--sand);color:var(--ink)}
+.steps button.on{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.steps button.on i{background:var(--acc);color:#fff}
+.steps button.done i{background:var(--teal);color:var(--bg)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.panel h2{font-size:clamp(24px,3vw,32px)}
+.who{display:inline-block;background:var(--sand);border-radius:99px;padding:3px 12px;font-size:14px;margin-bottom:10px}
+.panel ul{padding-left:1.2em}.panel li{margin:.25em 0}
+.say{border-left:4px solid var(--acc);padding:6px 0 6px 14px;margin:8px 0;font-size:17px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--teal);color:var(--bg);font-weight:700;cursor:pointer}
+.btn.ghost{background:none;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+.warn{background:light-dark(#fdeee8,#3a1f17);border:1px solid var(--acc);border-radius:12px;padding:12px 14px;margin:12px 0}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.steps{position:static;grid-template-columns:repeat(4,minmax(0,1fr))}.steps span{display:none}.steps button{justify-content:center}}
+@media(max-width:720px){.pubs{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-parcours">
+ <div class="pubs" id="pubs"></div>
+ <div class="dep"><label for="dep">Lieu de vie de la personne :</label>
+  <select id="dep">
+   <option value="62">Pas-de-Calais : Laventie, Lestrem, Fleurbaix, Sailly-sur-la-Lys, Béthunois…</option>
+   <option value="59">Nord : Merville, Estaires, La Gorgue, Haverskerque…</option>
+  </select></div>
+ <div class="flow">
+  <ol class="steps" id="steps"></ol>
+  <article class="panel" id="panel" aria-live="polite"></article>
+ </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.box h3{font-size:18px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;cursor:pointer;border-radius:8px}
+.chk:hover{background:var(--bg)}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--acc)}
+.lead{max-width:70ch;color:var(--mute);margin:0 0 16px}
+.view>h2{font-size:clamp(26px,3.4vw,38px)}
+.meter{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;border-radius:14px;padding:16px;margin:0 0 16px;color:#fff;background:var(--deep)}
+.meter b{font:800 22px Sora,sans-serif}
+.meter.r{background:#b3261e}.meter.o{background:#a65300}.meter.y{background:#6d5a00}
+.dot{width:46px;height:46px;border-radius:50%;background:#ffffff30;display:grid;place-items:center;font:800 18px Sora,sans-serif}
+</style>
+<section class="view" id="v-reperer">
+ <h2>Repérer : poser la question à tous</h2>
+ <p class="lead">Impossible de deviner les violences à partir des seuls signes : le dépistage systématique ouvre un espace de parole. Les signes ci-dessous (fiche recommandation HAS, juin 2019) doivent « mettre la puce à l'oreille » ; ils ne prouvent rien seuls. Cochez ce que vous observez, cela alimente la fiche de synthèse.</p>
+ <div class="grid" id="signs"></div>
+</section>
+
+<section class="view" id="v-danger">
+ <h2>Évaluer le danger</h2>
+ <p class="lead">Aide au raisonnement construite à partir des critères vus en formation (type, fréquence et gravité des violences, situations à risque, conduites auto-agressives, enfants). Ce n'est pas une grille validée : votre jugement clinique et l'avis du réseau priment. En cas de doute, appelez le 17.</p>
+ <div class="meter" id="meter"></div>
+ <div class="grid" id="risks"></div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.filters input,.filters select{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+.filters input{flex:1 1 240px}
+.res{display:grid;gap:6px;align-content:start}
+.res h3{margin:0;font-size:17px}
+.res .tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:13px;background:var(--sand);border-radius:99px;padding:2px 9px}
+.tag.u{background:var(--acc);color:#fff}
+.tel{font:700 19px Sora,sans-serif;color:var(--teal);text-decoration:none}
+.res p{margin:0;color:var(--mute);font-size:15px}
+.cat{font-size:13px;font-weight:700;color:var(--acc);text-transform:none}
+</style>
+<section class="view" id="v-ressources">
+ <h2>Ressources du territoire</h2>
+ <p class="lead">Annuaire en construction des acteurs nationaux, régionaux, locaux et associatifs : ressources de la formation, La Vie Active, liste du réseau VIF diffusée par la CCFL, dispositifs régionaux et associations de proximité. Coordonnées relevées en décembre 2026, à valider avec le réseau. Une structure manque ? Signalez-la à la CPTS : contact@cptsartoislys.fr.</p>
+ <div class="filters">
+  <input id="q" type="search" placeholder="Rechercher : hébergement, juridique, Béthune…" aria-label="Rechercher une ressource">
+  <select id="fpub" aria-label="Public"><option value="">Tous les publics</option><option value="femme">Femme victime</option><option value="homme">Homme victime</option><option value="enfant">Enfant</option><option value="auteur">Auteur·e</option><option value="pro">Professionnel·le</option></select>
+  <select id="fdep" aria-label="Département"><option value="">Nord et Pas-de-Calais</option><option value="62">Pas-de-Calais</option><option value="59">Nord</option></select>
+ </div>
+ <div class="grid" id="dir"></div>
+</section>
+
+<section class="view" id="v-cadre">
+ <h2>Cadre légal et outils</h2>
+ <p class="lead">Repères issus de la formation LSpaire du 27 novembre 2025, organisée par la CPTS Artois Lys.</p>
+ <div class="grid" id="law"></div>
+</section>
+
+<style>
+#synth{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font:15px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+#note{width:100%;min-height:110px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px;font-size:16px}
+.ok{color:var(--teal);font-weight:700}
+</style>
+<section class="view" id="v-fiche">
+ <h2>Fiche de synthèse et de liaison</h2>
+ <p class="lead">Générée à partir de vos choix dans les autres onglets. Elle ne contient aucun nom : ajoutez l'identité uniquement dans le dossier patient ou dans un écrit sécurisé, avec l'accord de la personne (sauf obligation de signalement pour un mineur).</p>
+ <label for="note"><b>Éléments à transmettre (sans nom)</b></label>
+ <textarea id="note" placeholder="Ex. : patiente vue en consultation, révèle des violences psychologiques et physiques depuis 2 ans, souhaite une information juridique, accord pour un contact avec l'accueil de jour."></textarea>
+ <div class="row" style="margin-top:12px"><button class="btn" id="copy">Copier la fiche</button><button class="btn ghost" id="reset">Tout effacer</button><span id="copied" class="ok" role="status"></span></div>
+ <div id="synth"></div>
+</section>
+</main>
+
+<style>
+footer{background:var(--deep);color:#cfe5e8;padding:26px 0;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+footer b{color:#fff}footer a{color:#fff}
+@media(max-width:720px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer>
+ <div class="wrap">
+  <div><b>CPTS Artois Lys</b><br>Coordination du parcours : 06 80 42 91 43<br>contact@cptsartoislys.fr</div>
+  <div><b>Sources</b><br>Formation LSpaire du 27/11/2025 (C. Vinson, G. Riet Moskowski), fiche HAS juin 2019, plateforme violencesantefemme.fr, CCFL « Où trouver aide et écoute près de chez vous ».</div>
+  <div><b>Avertissement</b><br>Outil d'aide à la décision pour professionnels. Il ne remplace ni le jugement clinique, ni l'avis du procureur, de la CRIP ou des structures spécialisées.</div>
+ </div>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const telLink=t=>`<a class="tel" href="tel:${t.replace(/\D/g,'')}">${t}</a>`;
+
+const VIEWS=[['parcours','Parcours'],['reperer','Repérer'],['danger','Évaluer le danger'],['ressources','Ressources'],['cadre','Cadre légal'],['fiche','Fiche de synthèse']];
+
+const PUBS={
+ femme:{t:'Femme victime',s:'violences conjugales ou intrafamiliales'},
+ homme:{t:'Homme victime',s:'violences conjugales ou intrafamiliales'},
+ enfant:{t:'Enfant',s:'victime ou co-victime'},
+ auteur:{t:'Auteur·e',s:'personne qui exerce des violences'}
+};
+
+/* Ressources : id, nom, catégorie, publics, départements, tels, mail, info, urgence */
+const R=[
+ {id:'17',n:'Police / gendarmerie',c:'Urgence',p:'femme homme enfant auteur pro',d:'59 62',t:['17'],i:'Danger immédiat, victime ou témoin. 112 depuis un portable.',u:1},
+ {id:'114',n:'114 par SMS',c:'Urgence',p:'femme homme enfant pro',d:'59 62',t:['114'],i:'Alerte par SMS quand on ne peut pas parler. Aussi pour personnes sourdes ou malentendantes.',u:1},
+ {id:'15',n:'SAMU',c:'Urgence',p:'femme homme enfant auteur pro',d:'59 62',t:['15'],i:'Urgence médicale, blessures graves, risque suicidaire immédiat.',u:1},
+ {id:'115',n:'115, hébergement d\'urgence',c:'Urgence',p:'femme homme auteur pro',d:'59 62',t:['115'],i:'Mise à l\'abri, de jour comme de nuit.',u:1},
+ {id:'3919',n:'3919 Violences Femmes Info',c:'Écoute nationale',p:'femme pro',d:'59 62',t:['3919'],i:'Écoute, information, orientation des femmes victimes, de leur entourage et des professionnels. Gratuit, anonyme, 24h/24.'},
+ {id:'116',n:'116 006 France Victimes',c:'Écoute nationale',p:'homme femme pro',d:'59 62',t:['116 006'],m:'victimes@france-victimes.fr',i:'Toutes les victimes d\'infraction, dont les hommes victimes de violences conjugales. 7j/7.'},
+ {id:'119',n:'119 Allô Enfance en danger',c:'Écoute nationale',p:'enfant pro',d:'59 62',t:['119'],i:'Gratuit, 24h/24, 7j/7. Peut transmettre une information préoccupante au département.'},
+ {id:'auteur',n:'Écoute des auteurs de violences (FNACAV)',c:'Écoute nationale',p:'auteur pro',d:'59 62',t:['08 019 019 11'],i:'Écoute et orientation des auteurs de violences conjugales et familiales, 7j/7 de 9h à 19h.'},
+ {id:'cmi',n:'Signalement en ligne',c:'Écoute nationale',p:'femme homme pro',d:'59 62',w:'https://www.service-public.fr/cmi',i:'Échange par tchat avec les forces de l\'ordre, discret, 24h/24.'},
+ {id:'vieactive',n:'La Vie Active, accueil de jour (Annezin)',c:'Accompagnement spécialisé',p:'femme pro',d:'62 59',t:['06 83 10 91 74'],m:'accueildejour@vieactive.asso.fr',w:'https://vieactive.fr/etablissements/accueil-de-jour/',i:'30 rue du Docteur Roux, Annezin. Lun–ven. Femmes majeures uniquement. Écoute, soutien psychologique, accompagnement des démarches, hébergement d\'urgence (lien CHRS), aide juridique dont droit des étrangers, prise en charge des enfants co-victimes, groupes de parole, insertion, accueil LGBTQIA+. Langues : anglais, arabe. Permanences en France services Flandre Lys (RDV 03 76 04 44 30).'},
+ {id:'pj',n:'Point Justice Flandre-Lys',c:'Accès au droit',p:'femme homme enfant pro',d:'59 62',t:['06 30 08 51 29','03 76 04 44 30'],m:'pointjustice@cc-flandrelys.fr',i:'Gratuit et anonyme. Accueil, écoute, information et orientation. Permanences à Merville (hôtel de ville) et Laventie. Pour les 8 communes de la CCFL.'},
+ {id:'solfa',n:'SOLFA, accueil de jour Entr\'elles',c:'Accompagnement spécialisé',p:'femme pro',d:'59',t:['03 28 44 43 77'],m:'ajentrelles@asso-solfa.fr',i:'Accueil, écoute et accompagnement des femmes victimes.'},
+ {id:'solfapro',n:'SOLFA Lille, ligne professionnels',c:'Appui aux professionnels',p:'pro',d:'59',t:['06 58 23 65 79'],i:'Accueil de jour sans rendez-vous du lundi au vendredi, 94 rue de Wazemmes à Lille. Ligne d\'écoute Brunehaut pour les victimes : 03 20 57 94 27.'},
+ {id:'echappee',n:'L\'Échappée',c:'Accompagnement spécialisé',p:'femme pro',d:'59 62',t:['06 30 89 27 33'],i:'Service d\'écoute et d\'orientation.'},
+ {id:'isg62',n:'Intervenant·e social·e en gendarmerie, Béthune',c:'Accompagnement social',p:'femme homme enfant pro',d:'62',t:['06 08 73 61 36'],i:'Accueil, écoute, accompagnement dans les démarches sociales, administratives et judiciaires.'},
+ {id:'isg59',n:'Intervenant·e social·e en gendarmerie, Hazebrouck',c:'Accompagnement social',p:'femme homme enfant pro',d:'59',t:['07 78 68 08 08'],i:'Accueil, écoute, accompagnement dans les démarches sociales, administratives et judiciaires.'},
+ {id:'cidff62',n:'CIDFF Béthune',c:'Accès au droit',p:'femme homme pro',d:'62',t:['03 21 57 98 57'],m:'contact.bethune@cidff62.fr',i:'335 rue Fernand Bar, Béthune. Accueil, écoute, information et accompagnement juridique.'},
+ {id:'cidff59',n:'CIDFF Dunkerque',c:'Accès au droit',p:'femme homme pro',d:'59',t:['03 28 59 29 30'],m:'cidff.dunkerque@wanadoo.fr',i:'Accueil, écoute, information et accompagnement juridique.'},
+ {id:'fv62',n:'France Victimes, Béthune',c:'Aide aux victimes',p:'femme homme enfant pro',d:'62',t:['03 21 71 62 00'],m:'contact@francevictime62.fr',i:'Accueil, écoute, soutien et accompagnement juridique, aide au dépôt de plainte.'},
+ {id:'fv59',n:'France Victimes, Dunkerque',c:'Aide aux victimes',p:'femme homme enfant pro',d:'59',t:['03 20 49 50 79'],m:'Aiavm59@gmail.com',i:'Accueil, écoute, soutien et accompagnement juridique.'},
+ {id:'mds',n:'Maison départementale des solidarités, Béthune',c:'Accompagnement social',p:'femme homme enfant pro',d:'62',t:['03 21 01 62 62'],i:'Accueil, écoute et accompagnement social, PMI, aide sociale à l\'enfance.'},
+ {id:'mns',n:'Maison Nord Solidarités Bailleul-Merville',c:'Accompagnement social',p:'femme homme enfant pro',d:'59',t:['03 59 73 43 30'],i:'Accueil, écoute et accompagnement social. Dans le Nord, les informations préoccupantes sont traitées par le service départemental du lieu de résidence de l\'enfant : à confirmer auprès de la MNS.'},
+ {id:'pf62',n:'Planning familial du Pas-de-Calais',c:'Santé sexuelle',p:'femme homme enfant pro',d:'62',t:['03 21 28 43 25'],m:'contact@planningfamilial62.org',i:'Accueil, écoute, contraception, IVG, IST, violences.'},
+ {id:'pf59',n:'Planning familial du Littoral, Dunkerque',c:'Santé sexuelle',p:'femme homme enfant pro',d:'59',t:['03 28 59 18 08'],m:'p-f-d-l@wanadoo.fr',i:'Accueil, écoute, contraception, IVG, IST, violences.'},
+ {id:'crip62',n:'CRIP du Pas-de-Calais',c:'Protection de l\'enfance',p:'enfant pro',d:'62',t:['03 21 21 89 89'],m:'informationspreoccupantes@pasdecalais.fr',i:'Transmission des informations préoccupantes concernant un mineur en danger ou en risque de danger.'},
+ {id:'proc',n:'Procureur de la République, TJ de Béthune',c:'Justice',p:'enfant femme homme pro',d:'62 59',t:['03 21 68 72 00'],m:'accueil-bethune@justice.fr',i:'Place Lamartine, Béthune. Signalement d\'un mineur victime, ou d\'un majeur dans les cas prévus par la loi. Pour les communes du Nord de la CCFL, vérifier le tribunal compétent.'},
+ {id:'belles',n:'Les Belles Racines',c:'Association locale, parentalité',p:'femme homme enfant pro',d:'62',m:'lesbellesracines@gmail.com',i:'Soutien à la parentalité : cafés parents, ateliers parents et parents-enfants, conférences, accompagnement individuel, dressing solidaire. Ouverte à tous, dans la confidentialité. 1910 rue de la Lys, Sailly-sur-la-Lys (siège à Lestrem). Relais de proximité pour les familles, en complément d\'une structure spécialisée.'},
+ {id:'mpt',n:'Maison pour Tous, centre social de Sailly-sur-la-Lys',c:'Accompagnement social',p:'femme homme enfant pro',d:'62',t:['03 21 02 22 74'],m:'csc@sailly.info',i:'3370 rue de la Lys, Sailly-sur-la-Lys. Lieu de proximité, d\'écoute et de lien social pour les habitants et les familles.'},
+ {id:'fs',n:'France services Flandre Lys',c:'Accès au droit',p:'femme homme pro',d:'59 62',t:['03 76 04 44 30'],i:'Prise de rendez-vous pour les permanences du Point Justice et de La Vie Active sur le territoire de la CCFL.'},
+ {id:'ccfl',n:'Communauté de communes Flandre Lys',c:'Réseau VIF',p:'pro',d:'59 62',t:['03 28 50 14 90'],m:'contact@cc-flandrelys.fr',i:'500 rue de la Lys, La Gorgue. Membre du réseau VIF de l\'arrondissement de Béthune ; référents VIF formés dans les communes, kit et fiches réflexes.'},
+ {id:'iscbet',n:'Intervenant·e social·e au commissariat de Béthune',c:'Accompagnement social',p:'femme homme enfant pro',d:'62',t:['03 21 54 76 63'],m:'intervenant-social-bethune@interieur.gouv.fr',i:'73 rue Gaston Defferre, Béthune. Accompagnement des victimes, à leur rythme, vers un éventuel dépôt de plainte.'},
+ {id:'mcpf',n:'Maison de confiance et de protection des familles (gendarmerie 62)',c:'Justice et forces de l\'ordre',p:'femme homme enfant pro',d:'62',i:'Structure départementale de la gendarmerie pour les victimes et co-victimes de violences intrafamiliales, appuyée par des cellules locales (dont Béthune) travaillant avec La Vie Active, le CIDFF et France Victimes. Joignable par la brigade ou le 17.'},
+ {id:'arshdf',n:'Stop violences conjugales Hauts-de-France (ARS)',c:'Ressource régionale',p:'femme homme pro',d:'59 62',w:'https://stop-violences-conjugales-hauts-de-france.fr',i:'Cartographie régionale des lieux de plainte, associations d\'aide aux victimes, soins, hébergement et accompagnement social ; espace documentaire pour les professionnels de santé (fiche HAS, vade-mecum sur le secret médical, signalement). Bouton de sortie rapide.'},
+ {id:'mavie',n:'MAVIe, CHU de Lille',c:'Ressource régionale',p:'femme homme enfant pro',d:'59 62',w:'https://www.chu-lille.fr',i:'Maison d\'accueil des victimes de violences, ouverte en mai 2025 à l\'hôpital Calmette. Réunit l\'unité médico-judiciaire (constatations, certificat médico-légal), le Centre régional du psychotraumatisme Hauts-de-France, l\'UAPED et une association d\'aide aux victimes.'},
+ {id:'crp',n:'Centre régional du psychotraumatisme Hauts-de-France',c:'Ressource régionale',p:'femme homme enfant pro',d:'59 62',w:'https://www.chu-lille.fr',i:'CHU de Lille, hôpital Calmette. Accueil, orientation et soins des personnes souffrant de stress post-traumatique, dont un hôpital de jour dédié.'},
+ {id:'arras',n:'Centre hospitalier d\'Arras : UAPED et maison des femmes',c:'Ressource régionale',p:'femme enfant pro',d:'62',t:['03 21 21 10 10'],i:'UAPED opérationnelle pour les mineurs victimes de violences, et établissement engagé dans une maison des femmes. Une UAPED est en cours de déploiement à Lens. Standard de l\'hôpital : demander le service.'},
+ {id:'vfi',n:'Viols Femmes Informations',c:'Écoute nationale',p:'femme pro',d:'59 62',t:['0800 05 95 95'],i:'Écoute des victimes de viol et d\'agressions sexuelles.'},
+ {id:'3114',n:'3114, prévention du suicide',c:'Écoute nationale',p:'femme homme enfant auteur pro',d:'59 62',t:['3114'],i:'Gratuit, 24h/24, pour la personne, ses proches et les professionnels.'},
+ {id:'cpts',n:'CPTS Artois Lys',c:'Appui aux professionnels',p:'pro',d:'62 59',t:['06 80 42 91 43'],m:'contact@cptsartoislys.fr',i:'Coordination du parcours, mise en lien avec les partenaires du réseau.'}
+];
+
+const SIGNS=[
+ ['Santé physique',['Douleurs chroniques inexpliquées (lombaires, abdominales, pelviennes, céphalées)','Asthénie, troubles digestifs, palpitations, oppression','Surconsommation de médicaments (antalgiques…)','Lésions répétées, d\'âges différents, explications vagues','Maladie chronique déséquilibrée, suivi non réalisé']],
+ ['Santé psychique',['Dépression, idées ou tentative de suicide','Automutilations, comportements auto-agressifs','Addictions, abus de substances','Symptômes de stress post-traumatique','Troubles du sommeil, cauchemars','Troubles alimentaires','Honte, culpabilité, baisse de l\'estime de soi']],
+ ['Gynécologie, sexualité, reproduction',['Infections génitales ou urinaires à répétition, IST','Douleurs pelviennes, dyspareunie, vaginisme','Refus ou évitement des examens gynécologiques','IVG itératives, grossesse non programmée','Suivi de grossesse tardif ou aléatoire','Troubles du désir, aversion ou hypersexualité']],
+ ['Parcours de soins',['Consultations répétées, plaintes vagues et multiples','Nomadisme médical','Discours incohérent, minimisation, détachement','Partenaire très présent qui répond à la place','Rendez-vous manqués, difficultés dans le parcours']],
+ ['Chez l\'enfant',['Changement brutal de comportement','Troubles du sommeil, énurésie, régression','Repli, peur, hypervigilance','Agressivité, difficultés scolaires','Comportements ou propos sexualisés inadaptés à l\'âge','Exposition aux violences conjugales (co-victime)']]
+];
+
+const RISKS=[
+ ['u','Urgence immédiate',['L\'agresseur·e est présent·e ou menace de venir','Blessures nécessitant des soins urgents','La personne ne peut pas rentrer chez elle en sécurité','Idées suicidaires avec projet']],
+ ['g','Danger grave',['Menaces de mort','Strangulation ou tentative d\'étranglement','Arme au domicile','Violences de plus en plus fréquentes ou graves','Séparation en cours ou récente','Grossesse en cours','Violences sexuelles','Antécédents violents de l\'agresseur·e','Enfants victimes ou exposés']],
+ ['a','À prendre en compte',['Contrôle, surveillance, jalousie, isolement','Conduites auto-agressives, addictions','Violences sexuelles récentes : risque IST ou grossesse (TPE, contraception d\'urgence)','Suspicion de mariage forcé ou de mutilation sexuelle, départ à l\'étranger prévu','Inceste : autres victimes possibles dans la famille']]
+];
+
+const LAW=[
+ ['Conflit ou violence ?','Dans le conflit, les deux personnes sont à égalité et n\'ont pas peur. Dans la violence conjugale, l\'un domine : déséquilibre, insécurité et peur. Cycle : tension, agression, justification, lune de miel ; avec le temps il s\'accélère, s\'intensifie et se réduit à tension et agression.'],
+ ['Consentement (loi du 6 novembre 2025)','Le non-consentement est au cœur de la définition du viol et des agressions sexuelles. Le consentement doit être libre, éclairé, spécifique, préalable et révocable. Céder n\'est pas consentir.'],
+ ['Viol, agression sexuelle, inceste','Viol : tout acte de pénétration sexuelle non consenti, commis par violence, contrainte, menace ou surprise. Agression sexuelle : atteinte sexuelle sans pénétration. L\'inceste est une circonstance aggravante (ascendants, fratrie, oncles et tantes, neveux et nièces, et leurs conjoints).'],
+ ['Mineurs de moins de 15 ans','Depuis la loi du 21 avril 2021, un acte sexuel d\'un majeur sur un mineur de moins de 15 ans est interdit : le consentement du mineur n\'a aucune valeur légale.'],
+ ['Mineur en danger : obligation d\'agir','On signale un doute, pas une certitude. Information préoccupante à la CRIP (danger ou risque de danger) ou signalement au procureur (danger grave, faits de violence). Les parents sont informés sauf si cela met l\'enfant en danger. L\'enfant est informé ; son accord n\'est pas nécessaire.'],
+ ['Majeur : levée du secret médical','Le médecin peut signaler au procureur les sévices avec l\'accord de la personne, ou sans son accord si elle n\'est pas en mesure de se protéger, notamment victime de violences conjugales sous emprise et en danger immédiat. Il peut signaler au préfet la détention d\'une arme.'],
+ ['Psychotraumatisme','Réaction normale à un événement anormal. Sidération, dissociation et mémoire traumatique expliquent les récits incohérents, l\'oubli, les conduites d\'évitement ou dissociantes : ce ne sont pas des signes de mensonge.'],
+ ['Contrer la stratégie de l\'agresseur·e','Il isole : j\'accompagne et repère les personnes ressources. Il dévalorise : je valorise. Il inverse la culpabilité : je nomme les violences et la loi. Il instaure la peur : je m\'occupe de la sécurité. Il verrouille le secret : je refuse d\'être son allié.'],
+ ['Outils à garder sous la main','Violentomètre, roues de la violence et de la non-violence, schéma du cycle, planches d\'anatomie, guide de santé sexuelle multilingue (réseau NEF), fiches réflexes MIPROF, fiche HAS de juin 2019. Les choisir, les maîtriser, les partager entre collègues.']
+];
+
+const QA={
+ adulte:['Est-ce qu\'à un moment de votre vie, on vous a déjà fait du mal ? Violences verbales, psychologiques, physiques, sexuelles, harcèlement, dans la famille, le couple, au travail ?','Avez-vous vécu des événements qui vous ont fait du mal ou qui continuent de vous faire du mal ?','Considérez-vous que vous avez eu une enfance heureuse ?'],
+ couple:['Comment vous sentez-vous à la maison ?','En cas de dispute, comment cela se passe-t-il ?','Avez-vous peur de votre partenaire ?','Qui décide d\'avoir des rapports sexuels ?','Comment ça va avec votre partenaire depuis l\'annonce de la grossesse ?'],
+ enfant:['Comment ça se passe à la maison ?','Est-ce que quelqu\'un te fait peur ou te fait du mal ?','Quand les adultes se disputent chez toi, comment ça se passe ? Où es-tu à ce moment-là ?'],
+ auteur:['Comment se passent les disputes dans votre couple ou votre famille ?','Vous arrive-t-il de perdre le contrôle, de crier, casser, frapper ?','Votre conjoint·e ou vos enfants ont-ils peur de vous ?']
+};
+const PHR={
+ adulte:['« Je vous félicite, c\'est difficile de raconter votre histoire. »','« Je vous crois. »','« Ce n\'est pas de votre faute, l\'agresseur·e est le·la seul·e responsable. »','« Ce que vous me racontez s\'appelle… La loi interdit et punit les violences. »','« Je vais vous aider à trouver de l\'aide. »'],
+ enfant:['« C\'est bien que tu m\'aies raconté ça, c\'est difficile à dire. Merci de ta confiance. »','« Je te crois. »','« Tu n\'y es pour rien, ce n\'est pas de ta faute, c\'est X le·la seul·e responsable. »','« Ce que tu m\'as raconté n\'est pas un jeu, c\'est même interdit par la loi. »','« Je vais t\'aider à trouver de l\'aide. »']
+};
+
+const S0={view:'parcours',pub:'femme',dep:'62',step:0,signs:[],risks:[],q:'',fpub:'',fdep:'',note:''};
+let S=Object.assign({},S0);
+try{const v=JSON.parse(localStorage.getItem('vif-cpts')||'null');if(v)S=Object.assign({},S0,v)}catch(e){}
+const save=()=>{try{localStorage.setItem('vif-cpts',JSON.stringify(S))}catch(e){}};
+
+const card=r=>`<div class="box res"><span class="cat">${esc(r.c)}</span><h3>${esc(r.n)}</h3>${(r.t||[]).map(telLink).join(' ')}${r.m?`<p>${esc(r.m)}</p>`:''}${r.w?`<p><a href="${esc(r.w)}">${esc(r.w.replace(/^https?:\/\//,''))}</a></p>`:''}<p>${esc(r.i)}</p></div>`;
+const pick=ids=>ids.map(id=>R.find(r=>r.id===id)).filter(Boolean);
+const forDep=(a,b)=>S.dep==='62'?a:b;
+
+function level(){
+ const u=S.risks.filter(k=>k.startsWith('u')).length,g=S.risks.filter(k=>k.startsWith('g')).length;
+ const crit=['g0','g1','g2'].some(k=>S.risks.includes(k));
+ if(u)return['r','Urgence immédiate','Appelez le 17 (ou le 15 pour l\'urgence médicale) maintenant. Ne laissez pas repartir la personne seule vers le danger.'];
+ if(crit||g>=3)return['o','Danger grave','Organiser la mise en sécurité dans la journée : plainte ou main courante, hébergement, signalement au procureur si les conditions sont réunies, lien immédiat avec une structure spécialisée.'];
+ if(g||S.risks.length)return['y','Vigilance','Proposer un accompagnement spécialisé, construire un plan de sécurité, revoir la personne rapidement.'];
+ return['','Aucun critère coché','Cochez les éléments recueillis lors de l\'entretien.'];
+}
+
+function orient(){
+ const p=S.pub,d=S.dep;
+ if(p==='femme')return pick(['vieactive','pj',forDep('isg62','isg59'),forDep('cidff62','cidff59'),forDep('fv62','fv59'),forDep('mds','mns'),d==='59'?'solfa':'echappee','3919',forDep('pf62','pf59'),'mavie','arshdf']);
+ if(p==='homme')return pick(['116','pj',forDep('fv62','fv59'),forDep('cidff62','cidff59'),forDep('isg62','isg59'),forDep('mds','mns'),'cmi','crp']);
+ if(p==='enfant')return pick(['119',forDep('crip62','mns'),'proc','15','arras',forDep('mds','mns'),forDep('fv62','fv59'),'vieactive',d==='62'?'belles':'mavie']);
+ return pick(['auteur','pj',forDep('fv62','fv59'),'proc']);
+}
+
+function stepsFor(){
+ const p=S.pub,kid=p==='enfant',aut=p==='auteur',hom=p==='homme';
+ const qs=kid?QA.enfant:aut?QA.auteur:QA.adulte.concat(QA.couple);
+ const ph=kid?PHR.enfant:PHR.adulte;
+ return [
+ {t:'Repérer',who:'Tout professionnel de santé',h:`<h2>Repérer</h2><p>Les violences sont très fréquentes, précoces, graves et taboues. ${kid?'Chez l\'enfant, les violences conjugales font de lui une co-victime, même sans coup reçu.':'79 % des professionnels de santé ne font pas le lien entre violences et problèmes de santé.'}</p><ul><li>Pensez-y devant des plaintes répétées, vagues ou inexpliquées, un nomadisme médical, une maladie chronique qui se déséquilibre.</li><li>Situations à risque : grossesse, séparation, handicap, isolement.</li><li>Notez ce que vous observez et reposez la question plus tard si besoin.</li></ul><p><a href="#reperer">Ouvrir la liste des signes d'alerte</a> (${S.signs.length} coché${S.signs.length>1?'s':''})</p>`},
+ {t:'Poser la question',who:aut?'Médecin, infirmier·e, psychologue':'Tout professionnel, en entretien seul à seul',h:`<h2>Poser la question</h2><p>${kid?'Parlez à l\'enfant seul, avec des mots adaptés à son âge, sans suggérer de réponse.':aut?'Une question ouverte, sans jugement, permet souvent à la personne de reconnaître des comportements violents.':'Dépister de façon systématique, toujours hors de la présence du partenaire ou d\'un proche. Utiliser un·e interprète professionnel·le, jamais l\'entourage.'}</p>${qs.map(q=>`<p class="say">${esc(q)}</p>`).join('')}${!kid&&!aut?'<p><b>Signaux indirects :</b> âge et contexte du premier rapport, troubles sexuels, conduites dissociantes, mutilations sexuelles.</p>':''}`},
+ {t:aut?'Accueillir la parole':'Accueillir le « oui »',who:'Celui ou celle qui reçoit la parole',h:aut?`<h2>Accueillir la parole</h2><ul><li>Nommer les faits comme des violences, interdites par la loi.</li><li>Ne pas minimiser ni excuser ; ne pas proposer de thérapie de couple ou de médiation en contexte de violences.</li><li>Repérer le danger pour la victime et les enfants : <a href="#danger">évaluer le danger</a>.</li><li>Orienter vers le 08 019 019 11 et un suivi spécialisé (addictologie, soins psychiques).</li></ul><div class="warn">Si des enfants sont exposés, la protection de l'enfance s'applique : voir le parcours « Enfant ».</div>`:`<h2>Accueillir le « oui »</h2><p>Laisser la personne aux commandes : elle peut ne pas vouloir en parler, vouloir des informations seulement, ou raconter son histoire. Écoute active, pas d'interruption ni de jugement, reformuler, prendre des notes.</p><h3>Les 5 phrases essentielles${kid?' (enfant)':''}</h3>${ph.map(x=>`<p class="say">${esc(x)}</p>`).join('')}<p>Puis préciser : type de violences, passées ou actuelles, uniques ou répétées, personnes ressources au courant, procédures engagées.</p>`},
+ {t:'Évaluer le danger',who:'Professionnel de santé, en lien avec le réseau',h:(()=>{const L=level();return`<h2>Évaluer le danger</h2><div class="meter ${L[0]}"><div class="dot">${S.risks.length}</div><div><b>${esc(L[1])}</b><br>${esc(L[2])}</div></div><p>Fréquence et gravité, menaces de mort, strangulation, arme, antécédents de l'agresseur·e, grossesse, séparation, conduites auto-agressives, danger pour les enfants ou l'entourage.</p><p><a href="#danger">Remplir la grille d'aide à l'évaluation</a></p>`})()},
+ {t:kid?'Protéger et signaler':'Protéger et constater',who:kid?'Tout professionnel (obligation légale)':'Médecin, sage-femme',h:kid?`<h2>Protéger et signaler</h2><div class="warn"><b>Danger grave ou violences commises :</b> signalement au procureur de la République (TJ de Béthune, 03 21 68 72 00), par téléphone si urgence puis par écrit, copie à la CRIP. <b>Danger ou risque de danger :</b> information préoccupante à la CRIP${S.dep==='62'?' du Pas-de-Calais (informationspreoccupantes@pasdecalais.fr, 03 21 21 89 89)':' du Nord, via la Maison Nord Solidarités du lieu de vie (03 59 73 43 30 pour Bailleul-Merville)'}.</div><ul><li>On signale un doute, pas une certitude : l'évaluation revient aux services compétents.</li><li>Informer les parents sauf si cela met l'enfant en danger ; informer l'enfant.</li><li>Rapporter les propos de l'enfant entre guillemets, décrire sans interpréter.</li><li>En cas de besoin de soins ou de constatations, orienter vers les urgences pédiatriques du centre hospitalier.</li><li>Si la mère est aussi victime, ouvrir en parallèle le parcours « Femme victime ».</li></ul>`:`<h2>Protéger et constater</h2><ul><li>Certificat médical descriptif ou attestation, remis à la personne, double conservé au dossier. Mentionner le retentissement psychique et l'ITT.</li><li>Arrêt de travail si besoin ; contre-indication aux rapports sexuels si violences sexuelles.</li><li>Violences sexuelles récentes : traitement post-exposition (dans les 48 h), contraception d'urgence, dépistage IST.</li><li>Construire un plan de sécurité : numéros utiles, sac prêt, lieu sûr, code avec un proche.</li><li>Informer sur la plainte (aucune obligation, ni délai court), la main courante, l'ordonnance de protection.</li><li>Signalement au procureur sans accord possible si la personne, sous emprise, est en danger immédiat et ne peut se protéger : l'en informer.</li></ul>`},
+ {t:'Orienter',who:'Professionnel + structures du réseau',h:`<h2>Orienter : ressources proposées</h2><p>Sélection pour ce public, ${S.dep==='62'?'Pas-de-Calais':'Nord'}. Avec l'accord de la personne, appelez devant elle ou donnez un rendez-vous précis plutôt qu'un simple numéro.</p>${hom?'<div class="warn">Le 3919 et l\'accueil de jour de La Vie Active accueillent les femmes. Pour un homme victime : 116 006, France Victimes, CIDFF, Point Justice, intervenant·e social·e en gendarmerie.</div>':''}${aut?'<div class="warn">Les ressources locales dédiées aux auteurs sont à compléter avec le réseau VIF de l\'arrondissement.</div>':''}<div class="grid">${orient().map(card).join('')}</div>`},
+ {t:'Coordonner et suivre',who:'Médecin traitant, CPTS, structures',h:`<h2>Coordonner et suivre</h2><ol><li><b>Désigner un·e référent·e</b> du suivi (souvent le médecin traitant ou la sage-femme) ; partager avec l'accord de la personne.</li><li><b>Transmettre une fiche de liaison</b> sans nom à la structure : <a href="#fiche">préparer la fiche de synthèse</a>.</li><li><b>Fixer un prochain rendez-vous</b> proche ; s'adapter à son rythme, elle peut revenir plusieurs fois avant d'agir.</li><li><b>Faire le retour</b> avec la structure : la personne est-elle accompagnée ? Les enfants sont-ils protégés ?</li><li><b>Soins du psychotraumatisme</b> : orientation psychologique, suivi des conséquences somatiques.</li><li><b>Situation complexe</b> : solliciter la CPTS (06 80 42 91 43) pour réunir les partenaires.</li></ol><p>Prendre soin de soi aussi : le traumatisme vicariant existe, parlez-en entre collègues.</p>`}
+ ];
+}
+
+function render(){
+ $('tabs').innerHTML=VIEWS.map(([k,t])=>`<a href="#${k}" class="${S.view===k?'on':''}">${t}</a>`).join('');
+ VIEWS.forEach(([k])=>$('v-'+k).classList.toggle('on',S.view===k));
+ $('pubs').innerHTML=Object.entries(PUBS).map(([k,v])=>`<button class="pub ${S.pub===k?'on':''}" data-pub="${k}" aria-pressed="${S.pub===k}"><b>${v.t}</b><small>${v.s}</small></button>`).join('');
+ $('dep').value=S.dep;
+ const st=stepsFor();if(S.step>=st.length)S.step=0;
+ $('steps').innerHTML=st.map((s,i)=>`<li><button data-step="${i}" class="${i===S.step?'on':i<S.step?'done':''}"><i>${i+1}</i><span>${s.t}</span></button></li>`).join('');
+ const s=st[S.step];
+ $('panel').innerHTML=`<span class="who">${esc(s.who)}</span>${s.h}<div class="nav2">${S.step?`<button class="btn ghost" data-go="-1">Étape précédente</button>`:'<span></span>'}${S.step<st.length-1?`<button class="btn" data-go="1">Étape suivante : ${esc(st[S.step+1].t)}</button>`:`<a class="btn" style="text-decoration:none" href="#fiche">Préparer la fiche</a>`}</div>`;
+ $('signs').innerHTML=SIGNS.map(([h,l],i)=>`<div class="box"><h3>${h}</h3>${l.map((x,j)=>{const k='s'+i+'_'+j;return`<label class="chk"><input type="checkbox" id="${k}" data-sign="${k}" ${S.signs.includes(k)?'checked':''}><span>${esc(x)}</span></label>`}).join('')}</div>`).join('');
+ $('risks').innerHTML=RISKS.map(([c,h,l])=>`<div class="box"><h3>${h}</h3>${l.map((x,j)=>{const k=c+j;return`<label class="chk"><input type="checkbox" id="r${k}" data-risk="${k}" ${S.risks.includes(k)?'checked':''}><span>${esc(x)}</span></label>`}).join('')}</div>`).join('');
+ const L=level();$('meter').className='meter '+L[0];$('meter').innerHTML=`<div class="dot">${S.risks.length}</div><div><b>${esc(L[1])}</b><br>${esc(L[2])}</div>`;
+ $('q').value=S.q;$('fpub').value=S.fpub;$('fdep').value=S.fdep;
+ const q=S.q.toLowerCase();
+ const list=R.filter(r=>(!S.fpub||r.p.includes(S.fpub))&&(!S.fdep||r.d.includes(S.fdep))&&(!q||(r.n+r.c+r.i+(r.t||[]).join(' ')).toLowerCase().includes(q)));
+ const ORD=['Urgence','Écoute nationale','Ressource régionale','Justice et forces de l\'ordre','Justice','Protection de l\'enfance','Accompagnement spécialisé','Aide aux victimes','Accès au droit','Accompagnement social','Santé sexuelle','Association locale, parentalité','Réseau VIF','Appui aux professionnels'];
+ list.sort((a,b)=>ORD.indexOf(a.c)-ORD.indexOf(b.c));
+ $('dir').innerHTML=list.length?list.map(card).join(''):'<p>Aucune ressource ne correspond.</p>';
+ $('law').innerHTML=LAW.map(([h,t])=>`<div class="box"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('');
+ $('note').value=S.note;
+ $('synth').textContent=synth();
+}
+
+function synth(){
+ const all=SIGNS.flatMap(([h,l],i)=>l.map((x,j)=>['s'+i+'_'+j,x]));
+ const sg=all.filter(([k])=>S.signs.includes(k)).map(([,x])=>'- '+x);
+ const rk=RISKS.flatMap(([c,h,l])=>l.map((x,j)=>[c+j,h+' : '+x])).filter(([k])=>S.risks.includes(k)).map(([,x])=>'- '+x);
+ const L=level();
+ const d=new Date(),date=`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+ return ['FICHE DE SYNTHÈSE – PARCOURS VIOLENCES (sans données nominatives)','Date : '+date,'Public : '+PUBS[S.pub].t+' – '+(S.dep==='62'?'Pas-de-Calais':'Nord'),'','Signes d\'alerte observés :',sg.length?sg.join('\n'):'- aucun coché','','Éléments de danger :',rk.length?rk.join('\n'):'- aucun coché','Niveau estimé : '+L[1]+' – '+L[2],'','Éléments transmis :',S.note||'- à compléter','','Orientations proposées :',orient().map(r=>'- '+r.n+((r.t||[]).length?' : '+r.t.join(' / '):'')).join('\n'),'','Professionnel·le référent·e du suivi : ………………','Prochain rendez-vous : ………………','Accord de la personne pour le partage d\'informations : oui / non'].join('\n');
+}
+
+function route(){const h=location.hash.slice(1);if(VIEWS.some(([k])=>k===h))S.view=h;else if(!h)S.view=S.view||'parcours';render();save()}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-pub],[data-step],[data-go]');if(!b)return;
+ if(b.dataset.pub){S.pub=b.dataset.pub;S.step=0}
+ if(b.dataset.step)S.step=+b.dataset.step;
+ if(b.dataset.go){S.step+=+b.dataset.go;$('panel').scrollIntoView({block:'start'})}
+ render();save();
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.sign){S.signs=t.checked?[...S.signs,t.dataset.sign]:S.signs.filter(k=>k!==t.dataset.sign)}
+ else if(t.dataset.risk){S.risks=t.checked?[...S.risks,t.dataset.risk]:S.risks.filter(k=>k!==t.dataset.risk)}
+ else if(t.id==='dep')S.dep=t.value;
+ else if(t.id==='fpub')S.fpub=t.value;
+ else if(t.id==='fdep')S.fdep=t.value;
+ else return;
+ render();save();
+});
+$('q').addEventListener('input',e=>{S.q=e.target.value;const p=e.target.selectionStart;render();$('q').focus();$('q').setSelectionRange(p,p);save()});
+$('note').addEventListener('input',e=>{S.note=e.target.value;$('synth').textContent=synth();save()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(synth());$('copied').textContent='Fiche copiée'}catch(err){$('copied').textContent='Copie refusée : sélectionnez le texte ci-dessous'}});
+$('reset').addEventListener('click',()=>{S=Object.assign({},S0,{view:'fiche'});render();save();$('copied').textContent='Fiche effacée'});
+addEventListener('hashchange',route);
+const start=d=>{if(d&&d.pub)S=Object.assign({},S0,d);route()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
