@@ -74,11 +74,18 @@ nav a.on{color:#fff;border-color:var(--acc)}
 <style>
 main{padding-block:22px 40px}
 .view{display:none}.view.on{display:block}
-.pubs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.pubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .pub{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;text-align:left;cursor:pointer;color:var(--ink);min-height:44px}
 .pub b{display:block;font-family:system-ui,sans-serif;font-size:17px}
 .pub small{color:var(--mute)}
 .pub.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.victim-profile{margin:0 0 14px;padding:13px 15px;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;background:var(--card)}
+.victim-profile legend{font-weight:750;color:var(--ink);padding:0 5px}
+.profile-options{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.profile-options label{display:flex;gap:8px;align-items:center;padding:9px 13px;border:1px solid var(--line);border-radius:9px;min-height:44px;cursor:pointer;background:var(--bg);font-weight:650}
+.profile-options label:has(input:checked){border:2px solid var(--teal);background:light-dark(#e4f3ee,#1c403c);padding:8px 12px}
+.profile-options input{width:20px;height:20px;accent-color:var(--teal)}
+.victim-profile small{color:var(--mute);display:block}
 .dep{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 18px;color:var(--mute)}
 .dep select{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
 .flow{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}
@@ -144,6 +151,15 @@ main{padding-block:22px 40px}
  <h2 class="context-heading">1. Choisir la situation rencontrée</h2>
  <p class="lead">Sélectionnez le parcours correspondant à la personne reçue, sans saisir son identité. En cas de besoin, accédez directement aux autres rubriques.</p>
  <div class="pubs" id="pubs"></div>
+ <fieldset class="victim-profile" id="victim-profile" hidden>
+  <legend>Préciser le profil de la personne victime</legend>
+  <div class="profile-options">
+   <label><input name="victim-gender" type="radio" value="femme"> Femme</label>
+   <label><input name="victim-gender" type="radio" value="homme"> Homme</label>
+   <label><input name="victim-gender" type="radio" value=""> Non renseigné</label>
+  </div>
+  <small>Facultatif. Cette précision adapte les ressources d’orientation ; elle ne bloque pas la consultation.</small>
+ </fieldset>
  <div class="dep" style="align-items:flex-start">
   <div style="flex:1 1 270px;display:grid;gap:6px;min-width:0">
    <label for="city-choice"><b>Commune de résidence de la personne (facultatif)</b></label>
@@ -274,7 +290,7 @@ main{padding-block:22px 40px}
  <div class="quick-row"><button type="button" class="btn" id="filter-case">Filtrer selon la situation</button><button type="button" class="btn ghost" id="filter-all">Afficher toutes les ressources</button></div>
  <div class="filters">
   <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Rechercher : hébergement, juridique, Béthune…" aria-label="Rechercher une ressource">
-  <select id="fpub" aria-label="Public"><option value="">Tous les publics</option><option value="femme">Femme victime</option><option value="homme">Homme victime</option><option value="enfant">Enfant</option><option value="auteur">Auteur·e</option><option value="pro">Professionnel·le</option></select>
+  <select id="fpub" aria-label="Public"><option value="">Tous les publics</option><option value="victime">Victime adulte – tous profils (ressources communes)</option><option value="femme">Femme victime</option><option value="homme">Homme victime</option><option value="enfant">Enfant</option><option value="auteur">Auteur·e</option><option value="pro">Professionnel·le</option></select>
   <select id="fdep" aria-label="Département"><option value="">Nord et Pas-de-Calais</option><option value="62">Pas-de-Calais</option><option value="59">Nord</option></select>
  </div>
  <p id="dir-status" role="status"></p>
@@ -363,8 +379,7 @@ const telLink=t=>`<a class="tel" href="tel:${t.replace(/\D/g,'')}">${t}</a>`;
 const VIEWS=[['parcours','Parcours'],['reperer','Repérer'],['danger','Évaluer le danger'],['ressources','Ressources'],['cadre','Cadre légal'],['fiche','Fiche de synthèse']];
 
 const PUBS={
- femme:{t:'Femme victime',s:'violences conjugales ou intrafamiliales'},
- homme:{t:'Homme victime',s:'violences conjugales ou intrafamiliales'},
+ victime:{t:'Victime de violences conjugales ou intrafamiliales',s:'Adulte – repérage et accompagnement'},
  enfant:{t:'Enfant',s:'victime ou co-victime'},
  auteur:{t:'Auteur·e',s:'personne qui exerce des violences'}
 };
@@ -449,7 +464,7 @@ const PHR={
  enfant:['« C\'est bien que tu m\'aies raconté ça, c\'est difficile à dire. Merci de ta confiance. »','« Je te crois. »','« Tu n\'y es pour rien, ce n\'est pas de ta faute, c\'est X le·la seul·e responsable. »','« Ce que tu m\'as raconté n\'est pas un jeu, c\'est même interdit par la loi. »','« Je vais t\'aider à trouver de l\'aide. »']
 };
 
-const S0={view:'parcours',pub:'',dep:'',step:0,signs:[],risks:[],q:'',fpub:'',fdep:'',note:'',observation:'',question:'',parole:'',dangerNote:'',protection:'',actions:'',suivi:'',selectedResources:[]};
+const S0={view:'parcours',pub:'',gender:'',dep:'',step:0,signs:[],risks:[],q:'',fpub:'',fdep:'',note:'',observation:'',question:'',parole:'',dangerNote:'',protection:'',actions:'',suivi:'',selectedResources:[]};
 let S=Object.assign({},S0);
 // Les saisies de la nouvelle version ne sont jamais enregistrées dans le stockage web.
 // Récupération facultative, une seule fois, d'une ancienne fiche locale.
@@ -466,7 +481,8 @@ const municipalities={'62':["Calonne-sur-la-Lys","La Couture","Festubert","Fleur
 const normCity=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-’']/g,' ').replace(/\s+/g,' ').trim();
 const findCity=s=>Object.entries(municipalities).flatMap(([dep,cs])=>cs.map(name=>({dep,name}))).find(c=>normCity(c.name)===normCity(s));
 const depName=()=>pendingCityDep||!S.dep?'département non renseigné':S.dep==='62'?'Pas-de-Calais':S.dep==='59'?'Nord':'Autre département (hors 59/62)';
-const pubName=()=>PUBS[S.pub]?.t||'Situation non renseignée';
+const effectivePub=()=>S.pub==='victime'?(S.gender||'victime'):S.pub;
+const pubName=()=>S.pub==='victime'?'Victime adulte – '+(S.gender==='femme'?'Femme':S.gender==='homme'?'Homme':'profil non renseigné'):(PUBS[S.pub]?.t||'Situation non renseignée');
 const territory=()=>{const match=findCity(city);return match?.dep==='62'?'Territoire de la CPTS Artois Lys':match?.dep==='59'?'Hors CPTS – CCFL (Nord)':city.trim()?'Hors CPTS – autre commune':'Territoire non renseigné'};
 const questionOptions=['Question non posée','Violences rapportées par la personne','Pas de violence rapportée à ce stade','La personne ne souhaite pas répondre','Entretien confidentiel impossible / à reprogrammer'];
 function field(key,label,placeholder){return `<div class="stage-fields"><label for="case-${key}">${label}</label><textarea id="case-${key}" data-case-field="${key}" autocomplete="off" spellcheck="false" maxlength="8000" placeholder="${esc(placeholder)}">${esc(S[key]||'')}</textarea><small>Facultatif · Repris dans la fiche complète uniquement.</small></div>`}
@@ -499,17 +515,18 @@ function level(){
 }
 
 function orient(){
- const p=S.pub,d=S.dep;
+ const p=effectivePub(),d=S.dep;
  if(!p)return pick(['17','15','114','116','119']);
  if(pendingCityDep||!['59','62'].includes(d))return pick(p==='enfant'?['119','15','17']:p==='auteur'?['auteur']:p==='femme'?['3919','116','17','115']:['116','17','115']);
  if(p==='femme')return pick(['vieactive','pj',forDep('isg62','isg59'),forDep('cidff62','cidff59'),forDep('fv62','fv59'),forDep('mds','mns'),d==='59'?'solfa':'echappee','3919',forDep('pf62','pf59'),'mavie','arshdf']);
  if(p==='homme')return pick(['116','pj',forDep('fv62','fv59'),forDep('cidff62','cidff59'),forDep('isg62','isg59'),forDep('mds','mns'),'cmi','crp']);
+ if(p==='victime')return pick(['116','17','15','114','115','pj',forDep('fv62','fv59'),forDep('cidff62','cidff59'),forDep('isg62','isg59'),forDep('mds','mns'),'cmi','crp']).filter(r=>r.p.includes('femme')&&r.p.includes('homme'));
  if(p==='enfant')return pick(['119',forDep('crip62','mns'),'proc','15','arras',forDep('mds','mns'),forDep('fv62','fv59'),'vieactive',d==='62'?'belles':'mavie']);
  return pick(['auteur','pj',forDep('fv62','fv59'),'proc']);
 }
 
 function stepsFor(){
- const p=S.pub,kid=p==='enfant',aut=p==='auteur',hom=p==='homme';
+ const p=effectivePub(),kid=p==='enfant',aut=p==='auteur',hom=p==='homme';
  const qs=kid?QA.enfant:aut?QA.auteur:QA.adulte.concat(QA.couple);
  const ph=kid?PHR.enfant:PHR.adulte;
  return [
@@ -517,7 +534,7 @@ function stepsFor(){
  {t:'Poser la question',who:aut?'Médecin, infirmier·e, psychologue':'Tout professionnel, en entretien seul à seul',h:`<h2>Poser la question</h2><p>${kid?'Parlez à l\'enfant seul, avec des mots adaptés à son âge, sans suggérer de réponse.':aut?'Une question ouverte, sans jugement, permet souvent à la personne de reconnaître des comportements violents.':'Dépister de façon systématique, toujours hors de la présence du partenaire ou d\'un proche. Utiliser un·e interprète professionnel·le, jamais l\'entourage.'}</p>${qs.map(q=>`<p class="say">${esc(q)}</p>`).join('')}${!kid&&!aut?'<p><b>Signaux indirects :</b> âge et contexte du premier rapport, troubles sexuels, conduites dissociantes, mutilations sexuelles.</p>':''}`},
  {t:'Accueillir la parole',who:'Celui ou celle qui reçoit la parole',h:aut?`<h2>Accueillir la parole</h2><ul><li>Nommer les faits comme des violences, interdites par la loi.</li><li>Ne pas minimiser ni excuser ; ne pas proposer de thérapie de couple ou de médiation en contexte de violences.</li><li>Repérer le danger pour la victime et les enfants : <a href="#danger">évaluer le danger</a>.</li><li>Orienter vers le 08 019 019 11 et un suivi spécialisé (addictologie, soins psychiques).</li></ul><div class="warn">Si des enfants sont exposés, la protection de l'enfance s'applique : voir le parcours « Enfant ».</div>`:`<h2>Accueillir la parole</h2><p>Laisser la personne aux commandes : elle peut ne pas vouloir en parler, vouloir des informations seulement, ou raconter son histoire. Écoute active, pas d'interruption ni de jugement, reformuler, prendre des notes.</p><h3>Les 5 phrases essentielles${kid?' (enfant)':''}</h3>${ph.map(x=>`<p class="say">${esc(x)}</p>`).join('')}<p>Puis préciser : type de violences, passées ou actuelles, uniques ou répétées, personnes ressources au courant, procédures engagées.</p>`},
  {t:'Évaluer le danger',who:'Professionnel de santé, en lien avec le réseau',h:(()=>{const L=level();return`<h2>Évaluer le danger</h2><div class="meter ${L[0]}"><div class="dot">!</div><div><b>${esc(L[1])}</b><br>${esc(L[2])}</div></div><p>Fréquence et gravité, menaces de mort, strangulation, arme, antécédents de l'agresseur·e, grossesse, séparation, conduites auto-agressives, danger pour les enfants ou l'entourage.</p><div class="quick-row"><a class="btn" href="#danger">Ouvrir la grille de danger</a></div>`})()},
- {t:kid?'Protéger et signaler':'Protéger et constater',who:kid?'Tout professionnel (obligation légale)':'Médecin, sage-femme',h:kid?`<h2>Protéger et signaler</h2><div class="warn"><b>Danger grave ou violences commises :</b> signalement au procureur de la République${territory()==='Territoire de la CPTS Artois Lys'?' (TJ de Béthune, 03 21 68 72 00)':' (vérifier le tribunal territorialement compétent)'}, par téléphone si urgence puis par écrit, copie à la CRIP. <b>Danger ou risque de danger :</b> information préoccupante à la CRIP${pendingCityDep||!['59','62'].includes(S.dep)?' (département à préciser)':S.dep==='62'?' du Pas-de-Calais (informationspreoccupantes@pasdecalais.fr, 03 21 21 89 89)':' du Nord, via la Maison Nord Solidarités du lieu de vie (03 59 73 43 30 pour Bailleul-Merville)'}.</div><ul><li>On signale un doute, pas une certitude : l'évaluation revient aux services compétents.</li><li>Informer les parents sauf si cela met l'enfant en danger ; informer l'enfant.</li><li>Rapporter les propos de l'enfant entre guillemets, décrire sans interpréter.</li><li>En cas de besoin de soins ou de constatations, orienter vers les urgences pédiatriques du centre hospitalier.</li><li>Si la mère est aussi victime, ouvrir en parallèle le parcours « Femme victime ».</li></ul>`:`<h2>Protéger et constater</h2><ul><li>Certificat médical descriptif ou attestation, remis à la personne, double conservé au dossier. Mentionner le retentissement psychique et l'ITT.</li><li>Arrêt de travail si besoin ; contre-indication aux rapports sexuels si violences sexuelles.</li><li>Violences sexuelles récentes : traitement post-exposition (dans les 48 h), contraception d'urgence, dépistage IST.</li><li>Construire un plan de sécurité : numéros utiles, sac prêt, lieu sûr, code avec un proche.</li><li>Informer sur la plainte (aucune obligation, ni délai court), la main courante, l'ordonnance de protection.</li><li>Signalement au procureur sans accord possible si la personne, sous emprise, est en danger immédiat et ne peut se protéger : l'en informer.</li></ul>`},
+ {t:kid?'Protéger et signaler':'Protéger et constater',who:kid?'Tout professionnel (obligation légale)':'Médecin, sage-femme',h:kid?`<h2>Protéger et signaler</h2><div class="warn"><b>Danger grave ou violences commises :</b> signalement au procureur de la République${territory()==='Territoire de la CPTS Artois Lys'?' (TJ de Béthune, 03 21 68 72 00)':' (vérifier le tribunal territorialement compétent)'}, par téléphone si urgence puis par écrit, copie à la CRIP. <b>Danger ou risque de danger :</b> information préoccupante à la CRIP${pendingCityDep||!['59','62'].includes(S.dep)?' (département à préciser)':S.dep==='62'?' du Pas-de-Calais (informationspreoccupantes@pasdecalais.fr, 03 21 21 89 89)':' du Nord, via la Maison Nord Solidarités du lieu de vie (03 59 73 43 30 pour Bailleul-Merville)'}.</div><ul><li>On signale un doute, pas une certitude : l'évaluation revient aux services compétents.</li><li>Informer les parents sauf si cela met l'enfant en danger ; informer l'enfant.</li><li>Rapporter les propos de l'enfant entre guillemets, décrire sans interpréter.</li><li>En cas de besoin de soins ou de constatations, orienter vers les urgences pédiatriques du centre hospitalier.</li><li>Si la mère est aussi victime, ouvrir en parallèle une fiche distincte dans le parcours « Victime de violences conjugales ou intrafamiliales ».</li></ul>`:`<h2>Protéger et constater</h2><ul><li>Certificat médical descriptif ou attestation, remis à la personne, double conservé au dossier. Mentionner le retentissement psychique et l'ITT.</li><li>Arrêt de travail si besoin ; contre-indication aux rapports sexuels si violences sexuelles.</li><li>Violences sexuelles récentes : traitement post-exposition (dans les 48 h), contraception d'urgence, dépistage IST.</li><li>Construire un plan de sécurité : numéros utiles, sac prêt, lieu sûr, code avec un proche.</li><li>Informer sur la plainte (aucune obligation, ni délai court), la main courante, l'ordonnance de protection.</li><li>Signalement au procureur sans accord possible si la personne, sous emprise, est en danger immédiat et ne peut se protéger : l'en informer.</li></ul>`},
  {t:'Orienter',who:'Professionnel + structures du réseau',h:`<h2>Orienter : ressources proposées</h2><p>Sélection pour ce public, ${esc(depName())}. ${city.trim()&&territory().startsWith('Hors CPTS')?'Lieu de vie hors CPTS : vérifier que les structures locales couvrent la commune avant de proposer un rendez-vous. ':''} ${pendingCityDep||!S.dep?'Précisez le département pour retrouver les ressources locales. ':''}Avec l'accord de la personne, appelez devant elle ou donnez un rendez-vous précis plutôt qu'un simple numéro.</p>${hom?'<div class="warn">Le 3919 et l\'accueil de jour de La Vie Active accueillent les femmes. Pour un homme victime : 116 006, France Victimes, CIDFF, Point Justice, intervenant·e social·e en gendarmerie.</div>':''}${aut?'<div class="warn">Les ressources locales dédiées aux auteurs sont à compléter avec le réseau VIF de l\'arrondissement.</div>':''}<div class="grid">${orient().map(card).join('')}</div><div class="quick-row"><a class="btn ghost" href="#ressources">Rechercher d’autres ressources</a><a class="btn" href="#fiche">Voir la fiche</a></div>`},
  {t:'Coordonner et suivre',who:'Médecin traitant, CPTS, structures',h:`<h2>Coordonner et suivre</h2><ol><li><b>Désigner un·e référent·e</b> du suivi (souvent le médecin traitant ou la sage-femme) ; partager avec l'accord de la personne.</li><li><b>Transmettre une fiche de liaison</b> sans nom à la structure : <a href="#fiche">préparer la fiche de synthèse</a>.</li><li><b>Fixer un prochain rendez-vous</b> proche ; s'adapter à son rythme, elle peut revenir plusieurs fois avant d'agir.</li><li><b>Faire le retour</b> avec la structure : la personne est-elle accompagnée ? Les enfants sont-ils protégés ?</li><li><b>Soins du psychotraumatisme</b> : orientation psychologique, suivi des conséquences somatiques.</li><li><b>Situation complexe</b> : solliciter la CPTS (06 80 42 91 43) pour réunir les partenaires.</li></ol><p>Prendre soin de soi aussi : le traumatisme vicariant existe, parlez-en entre collègues.</p>`}
  ];
@@ -528,6 +545,8 @@ function render(){
  VIEWS.forEach(([k])=>$('v-'+k).classList.toggle('on',S.view===k));
  refreshContext();
  $('pubs').innerHTML=Object.entries(PUBS).map(([k,v])=>`<button class="pub ${S.pub===k?'on':''}" data-pub="${k}" aria-pressed="${S.pub===k}"><b>${v.t}</b><small>${v.s}</small></button>`).join('');
+ $('victim-profile').hidden=S.pub!=='victime';
+ document.querySelectorAll('input[name="victim-gender"]').forEach(input=>{input.checked=input.value===S.gender;});
  updateLocation();
  const st=stepsFor();if(S.step>=st.length)S.step=0;
  $('steps').innerHTML=st.map((s,i)=>`<li><button data-step="${i}" aria-current="${i===S.step?'step':'false'}" class="${i===S.step?'on':''}"><i>${i+1}</i><span>${s.t}</span></button></li>`).join('');
@@ -550,7 +569,7 @@ function render(){
  $('risk-note').value=S.dangerNote;
  $('q').value=S.q;$('fpub').value=S.fpub;$('fdep').value=S.fdep;
  const q=S.q.toLowerCase();
- const list=R.filter(r=>(!S.fpub||r.p.includes(S.fpub))&&(!S.fdep||r.d.includes(S.fdep))&&(!q||(r.n+r.c+r.i+(r.t||[]).join(' ')).toLowerCase().includes(q)));
+ const list=R.filter(r=>(!S.fpub||(S.fpub==='victime'?r.p.includes('femme')&&r.p.includes('homme'):r.p.includes(S.fpub)))&&(!S.fdep||r.d.includes(S.fdep))&&(!q||(r.n+r.c+r.i+(r.t||[]).join(' ')).toLowerCase().includes(q)));
  const ORD=['Urgence','Écoute nationale','Ressource régionale','Justice et forces de l\'ordre','Justice','Protection de l\'enfance','Accompagnement spécialisé','Aide aux victimes','Accès au droit','Accompagnement social','Santé sexuelle','Association locale, parentalité','Réseau VIF','Appui aux professionnels'];
  list.sort((a,b)=>ORD.indexOf(a.c)-ORD.indexOf(b.c));
  $('dir').innerHTML=list.length?list.map(card).join(''):'<p>Aucune ressource ne correspond. Modifiez la recherche ou affichez toutes les ressources.</p>';
@@ -630,7 +649,7 @@ document.addEventListener('click',e=>{
  const jump=e.target.closest('[data-jump]');
  if(jump){S.step=+jump.dataset.jump;S.view='parcours';location.hash='parcours';render();$('panel').scrollIntoView({block:'start'});return;}
  if(e.target.closest('#clear-risks')){if(S.risks.length&&confirm('Décocher uniquement les éléments de danger ?')){S.risks=[];refreshRiskFeedback();refreshExport();}return;}
- if(e.target.closest('#filter-case')){S.fpub=S.pub||'';S.fdep=pendingCityDep||!['59','62'].includes(S.dep)?'':S.dep;S.q='';render();return;}
+ if(e.target.closest('#filter-case')){S.fpub=effectivePub()||'';S.fdep=pendingCityDep||!['59','62'].includes(S.dep)?'':S.dep;S.q='';render();return;}
  if(e.target.closest('#filter-all')){S.fpub='';S.fdep='';S.q='';render();return;}
  if(e.target.closest('#other-city')){cityChoice='other';city='';S.dep='';pendingCityDep=false;render();$('city').focus();return;}
  if(e.target.closest('[data-after-signs]')){
@@ -645,7 +664,9 @@ document.addEventListener('click',e=>{
   if(S.pub&&S.pub!==b.dataset.pub&&caseHasEntries()){
    if(!confirm('Modifier le public de la même situation ? Les saisies sont conservées. Pour une autre personne, annulez et utilisez « Effacer la session ».'))return;
   }
-  const first=!S.pub;S.pub=b.dataset.pub;if(!first)S.step=0;
+  const first=!S.pub,changed=S.pub!==b.dataset.pub;
+  if(changed){S.gender='';S.pub=b.dataset.pub;if(!first)S.step=0;}
+  if(changed&&S.pub==='victime'){render();$('victim-profile').scrollIntoView({block:'nearest'});return;}
  }
  if(b.dataset.step)S.step=+b.dataset.step;
  if(b.dataset.go){S.step+=+b.dataset.go}
@@ -661,6 +682,11 @@ document.addEventListener('change',e=>{
  else if(t.dataset.risk){S.risks=t.checked?[...new Set([...S.risks,t.dataset.risk])]:S.risks.filter(k=>k!==t.dataset.risk);refreshRiskFeedback();refreshExport();return;}
  else if(t.dataset.resource){S.selectedResources=t.checked?[...new Set([...S.selectedResources,t.dataset.resource])]:S.selectedResources.filter(k=>k!==t.dataset.resource);refreshResourceSelection();refreshExport();return;}
  else if(t.dataset.caseField){S[t.dataset.caseField]=t.value;refreshExport();return;}
+ else if(t.name==='victim-gender'){
+  const previous=effectivePub();S.gender=['femme','homme'].includes(t.value)?t.value:'';
+  if(S.fpub===previous)S.fpub=effectivePub();
+  render();return;
+ }
  else if(t.name==='export-mode'){exportMode=t.value==='liaison'?'liaison':'complete';$('copied').textContent='';refreshExport();return;}
  else if(t.id==='city-choice'){
   cityChoice=t.value;city=t.value==='other'?'':t.value;const match=findCity(city);S.dep=match?.dep||'';pendingCityDep=false;render();if(cityChoice==='other')$('city').focus();return;
@@ -698,7 +724,7 @@ $('legacy-notice').hidden=!legacyDraft;
 $('legacy-restore').addEventListener('click',()=>{
  if(!legacyDraft)return;
  const v=legacyDraft;legacyDraft=null;$('legacy-notice').hidden=true;
- S=Object.assign({},S0,{pub:PUBS[v.pub]?v.pub:'',dep:['59','62'].includes(v.dep)?v.dep:'',signs:Array.isArray(v.signs)?v.signs.filter(x=>typeof x==='string'):[],risks:Array.isArray(v.risks)?v.risks.filter(x=>typeof x==='string'):[],note:typeof v.note==='string'?v.note:''});
+ S=Object.assign({},S0,{pub:['femme','homme'].includes(v.pub)?'victime':PUBS[v.pub]?v.pub:'',gender:['femme','homme'].includes(v.pub)?v.pub:'',dep:['59','62'].includes(v.dep)?v.dep:'',signs:Array.isArray(v.signs)?v.signs.filter(x=>typeof x==='string'):[],risks:Array.isArray(v.risks)?v.risks.filter(x=>typeof x==='string'):[],note:typeof v.note==='string'?v.note:''});
  location.hash='fiche';S.view='fiche';render();report('Ancienne fiche récupérée uniquement en mémoire. Téléchargez-la si nécessaire.');
 });
 $('legacy-discard').addEventListener('click',()=>{if(confirm('Effacer l’ancienne fiche de cet appareil ?')){legacyDraft=null;$('legacy-notice').hidden=true;}});
